@@ -17,7 +17,10 @@
  *             верблюдицу с верблюжонком к ограде из колючих веток (xero), за оградой
  *             лежит верблюд, из хижины тянется дымок;
  *   goats   — ребёнок с палкой пасёт коз (мелкий скот пасут женщины, дети и старики),
- *             козы щиплют траву и поднимают головы.
+ *             козы щиплют траву и поднимают головы;
+ *   rest    — полуденный отдых: в тени акации пастух спит на плетёной циновке с
+ *             узором, голова на деревянном подголовнике barkin; рядом плетёный сосуд
+ *             для молока, палка прислонена к стволу.
  * Карандашный эскиз на холсте, без библиотек. Рисует только пока полоса видна;
  * при prefers-reduced-motion — один неподвижный кадр. По нажатию на караван —
  * пословица о верблюдах (тексты из data/proverbs.json, см. partials/caravan.html).
@@ -81,7 +84,8 @@
     well:    { still: "well", sky: "clear" },
     fire:    { still: "fire", sky: "night" },
     camp:    { still: "camp", sky: "dusk" },
-    goats:   { still: "goats" }
+    goats:   { still: "goats" },
+    rest:    { still: "rest", sky: "clear" }
   };
   var SCENE = (function () {
     var names = Object.keys(SCENES), q = (location.search.match(/[?&]caravan=(\w+)/) || [])[1];
@@ -313,8 +317,9 @@
   /* ---------- неподвижные сцены: водопой и вечер у огня ---------- */
   /* место сцены в мире: на ложбине пути, ближе к зрителю; ext — рамка в единицах фигур
      [левый край, правый край, верх, x пузыря с пословицей] */
-  var STILL = null, STILL_EXT = { well: [-64, 188, -52, -40], fire: [-86, 150, -40, 2], camp: [-96, 262, -50, 60], goats: [-40, 136, -30, 40] },
-      STILL_ZS = { camp: 12.5, goats: 9 }, STILL_SC = { goats: 1.6 }, DRAW_STILL = { well: drawWell, fire: drawFire, camp: drawCamp, goats: drawGoats };
+  var STILL = null, STILL_EXT = { well: [-64, 188, -52, -40], fire: [-86, 150, -40, 2], camp: [-96, 262, -50, 60], goats: [-40, 136, -30, 40], rest: [-24, 96, -47, 20] },
+      STILL_ZS = { camp: 12.5, goats: 9, rest: 9 }, STILL_SC = { goats: 1.6, rest: 2.6 },
+      DRAW_STILL = { well: drawWell, fire: drawFire, camp: drawCamp, goats: drawGoats, rest: drawRest };
   function placeStill() {
     var sc = SCENES[SCENE]; if (!sc.still) { STILL = null; return; }
     var e = STILL_EXT[sc.still], mid = (e[0] + e[1]) / 2, sx = W * (W < 600 ? .5 : .42), z = STILL_ZS[sc.still] || 12, k = STILL_SC[sc.still] || 1;
@@ -558,6 +563,77 @@
       /* ребёнок опирается на палку и смотрит за козами */
       pencil(new Path2D("M-21,0 L-18.5,-27"), 145, lw * .8, col, a);
       person({ x: -26, s: .7, dir: 1, nod: REDUCE ? 0 : Math.sin(T * .8) * .3, hands: [[-19.7, -14], [-19.4, -17]] }, 146, lw, col, fill, a);
+    });
+  }
+
+  /* Полуденный отдых. Barkin — деревянный подголовник кочевника: плоское основание,
+     ножка и выгнутая опора под голову; с ним спят, не сминая причёску, и носят его с собой.
+     Циновка — плетёная, с полосами, зигзагом и ромбами, как у циновок хижины aqal. */
+  var WEAVE = { straw: "rgb(214,190,138)", red: "rgb(166,76,52)", dark: "rgb(98,68,44)" };
+  function drawRest(p, u, time, a) {
+    if (a <= 0) return;
+    var T = REDUCE ? 0 : time;
+    group(p, u, STILL.z, function (lw, col, fill) {
+      /* тень от кроны на песке */
+      ctx.globalAlpha = a * .13; ctx.fillStyle = "rgb(120,96,64)";
+      ctx.beginPath(); ctx.ellipse(38, .6, 50, 3, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+      /* акация: ствол, развилка, плоская крона-зонтик, чуть колышется */
+      var sw = REDUCE ? 0 : Math.sin(T * .6) * .6;
+      ctx.save(); ctx.scale(1, .84);
+      pencil(new Path2D("M66,0 C65,-10 63.5,-20 66,-30 M66,-30 C61,-37 52,-43 38,-48 M66,-30 C70,-38 77,-44 84,-48 M65.5,-24 C61,-33 56,-40 50,-47 M66,-30 C66,-38 66,-43 65,-49 M68,-12 l2.5,-1.5 M64.5,-19 l-2.5,-1.2"), 151, lw * 1.1, col, a);
+      ctx.save(); ctx.translate(sw, 0);
+      var cr = new Path2D(), r = rnd(152);
+      cr.moveTo(-6, -47);
+      for (var cx = -6; cx <= 88; cx += 6) cr.lineTo(cx + 3, -52.5 - r() * 3 + (cx < 6 || cx > 76 ? 2 : 0));
+      cr.lineTo(92, -47.5); cr.bezierCurveTo(66, -45.5, 18, -45.5, -6, -47); cr.closePath();
+      pencil(cr, 153, lw * .9, "rgb(108,128,88)", a, "rgb(140,164,110)");
+      var lf = new Path2D(); r = rnd(154);
+      for (var lx = -2; lx < 86; lx += 4 + r() * 4) { var ly = -47.2 + r() * 1.2; lf.moveTo(lx, ly); lf.lineTo(lx + 1.5, ly + 1.4); }
+      pencil(lf, 155, lw * .5, "rgb(108,128,88)", a * .7);
+      ctx.restore(); ctx.restore();
+      /* палка прислонена к стволу */
+      pencil(new Path2D("M71,0 L65.2,-22"), 156, lw * .8, col, a);
+      /* плетёная циновка: прямоугольник, скошенный в перспективе */
+      ctx.save(); ctx.transform(1, 0, -.55, 1, 1.1, 0);
+      var mat = new Path2D("M-8,2 L52,2 L52,-3.6 L-8,-3.6 Z");
+      ctx.globalAlpha = a * .75; ctx.fillStyle = WEAVE.straw; ctx.fill(mat); ctx.globalAlpha = 1;
+      ctx.save(); ctx.clip(mat);
+      var tick = new Path2D();
+      for (var tx = -8; tx < 52; tx += 1.1) { tick.moveTo(tx, 2); tick.lineTo(tx, -3.6); }
+      pencil(tick, 157, lw * .25, WEAVE.dark, a * .25);
+      var dk = new Path2D("M-8,1.25 L52,1.25 M-8,-2.85 L52,-2.85"), rd = new Path2D("M-8,.65 L52,.65 M-8,-2.25 L52,-2.25");
+      var zz = new Path2D(); zz.moveTo(-8, -.1);
+      for (var zx = -8, up = 1; zx <= 52; zx += 1.5, up = 1 - up) zz.lineTo(zx + 1.5, up ? -1.5 : -.1);
+      var dm = new Path2D();
+      for (var mx = -5; mx < 52; mx += 6) { dm.moveTo(mx, -.8 - .75); dm.lineTo(mx + 1.2, -.8); dm.lineTo(mx, -.8 + .75); dm.lineTo(mx - 1.2, -.8); dm.closePath(); }
+      pencil(dk, 158, lw * .55, WEAVE.dark, a * .9);
+      pencil(rd, 159, lw * .5, WEAVE.red, a * .9);
+      pencil(zz, 160, lw * .5, WEAVE.red, a * .9);
+      ctx.globalAlpha = a * .8; ctx.fillStyle = WEAVE.dark; ctx.fill(dm); ctx.globalAlpha = 1;
+      ctx.restore();
+      pencil(mat, 161, lw * .7, col, a * .8);
+      var fr = new Path2D();
+      for (var fy = -3.2; fy <= 1.8; fy += .9) { fr.moveTo(-8, fy); fr.lineTo(-9.6, fy + .3); fr.moveTo(52, fy); fr.lineTo(53.6, fy + .3); }
+      pencil(fr, 162, lw * .4, col, a * .7);
+      ctx.restore();
+      /* barkin: основание, ножка, выгнутая опора с резной насечкой */
+      ctx.save(); ctx.translate(.5, -.6); ctx.scale(1.35, 1.35);
+      pencil(new Path2D("M-3.2,0 L3.2,0 L2.4,-1 L-2.4,-1 Z M-.9,-1 C-.6,-2 -.6,-2.6 -.8,-3.2 M.9,-1 C.6,-2 .6,-2.6 .8,-3.2 M-3.9,-4.6 C-2,-3 2,-3 3.9,-4.6 L3.6,-3.6 C2,-2.4 -2,-2.4 -3.6,-3.6 Z"), 163, lw / 1.35, col, a, "rgb(150,106,62)");
+      pencil(new Path2D("M-1.6,-.5 L-1.2,-.5 M-.2,-.5 L.2,-.5 M1.2,-.5 L1.6,-.5"), 164, lw * .5 / 1.35, col, a * .8);
+      ctx.restore();
+      /* спящий: лежит на боку, голова на barkin, рука на бедре; грудь поднимается */
+      var br = REDUCE ? 0 : Math.sin(T * 1.3) * .35;
+      var hd = new Path2D(); hd.arc(1.6, -10.2, 3, 0, 7);
+      pencil(hd, 165, lw, col, a);
+      pencil(new Path2D("M-1.2,-11.5 C-.5,-14 3.5,-14.2 4.6,-11.4"), 166, lw * .7, col, a * .7);
+      pencil(new Path2D("M5,-" + (11.4 + br) + " C10,-" + (12.4 + br) + " 16,-" + (11.6 + br * .6) + " 21,-10.4 C24.5,-9.6 25.5,-6.4 24.5,-3.4 L6.5,-3.2 C4.8,-4.4 4,-9 5,-" + (11.4 + br) + " Z"), 167, lw, col, a, fill);
+      pencil(new Path2D("M20.5,-10.4 C25,-10.6 30,-10.8 33.5,-9.4 L34,-3.4 L22.5,-3.2 Z"), 168, lw * .9, col, a, "rgb(232,224,206)");
+      pencil(new Path2D("M33.6,-8.2 C36,-6.5 38,-4.5 40,-3.4 l1.6,-1.2 M33.8,-4.6 C36.4,-3.6 38.4,-3 40.6,-2.6 l1.7,-.5 M7.5,-" + (10.8 + br) + " C11,-" + (12.6 + br) + " 15,-12 18.5,-10.6 L23,-9.6"), 169, lw * .9, col, a);
+      /* плетёный сосуд для молока dhiil — с полосами того же плетения */
+      ctx.save(); ctx.translate(-24, 11);
+      pencil(P.milkPot, 170, lw, col, a, WEAVE.straw);
+      pencil(new Path2D("M4.8,-19 L11.2,-19 M4.4,-13.5 L11.6,-13.5"), 171, lw * .55, WEAVE.red, a * .9);
+      ctx.restore();
     });
   }
 
