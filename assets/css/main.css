@@ -139,12 +139,23 @@ body {
 
 .header::after{content:"";display:table;clear:both;}
 
-.divider{
-  width:60%;border-top:1px solid #ccc;margin:30px auto;
+/* Разделители — полоска с узором плетёной циновки (10.12.2026), как циновка в сцене
+   каравана «полуденный отдых»: соломенный фон, тёмная кромка, красный зигзаг и ромбы,
+   по краям бахрома. */
+.divider,.divider_on_single{
+  position:relative;height:10px;opacity:.85;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='10'><rect width='16' height='10' fill='%23e6d3a6'/><path d='M0 1.5H16M0 8.5H16' stroke='%2362442c' stroke-width='1'/><path d='M0 2.9H16M0 7.1H16' stroke='%23a64c34' stroke-width='.7'/><path d='M0 6.2L4 3.8L8 6.2L12 3.8L16 6.2' fill='none' stroke='%23a64c34' stroke-width='.9'/><path d='M4 4.6L4.9 5.5L4 6.4L3.1 5.5ZM12 4.6L12.9 5.5L12 6.4L11.1 5.5Z' fill='%2362442c'/></svg>") repeat-x center/16px 10px;
 }
+.divider::before,.divider::after,.divider_on_single::before,.divider_on_single::after{
+  content:"";position:absolute;top:1px;bottom:1px;width:5px;
+  background:repeating-linear-gradient(180deg,#8a6a48 0 1px,transparent 1px 2.4px);
+}
+.divider::before,.divider_on_single::before{left:-5px}
+.divider::after,.divider_on_single::after{right:-5px}
+.divider{width:60%;margin:30px auto;}
 
 .divider_on_single {
-  width:40%;border-top:1px solid #ccc;margin:180px 30px 20px 30px;
+  width:40%;margin:180px 30px 20px 30px;
 }
 
 /* ====================================================================
