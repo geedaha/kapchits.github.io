@@ -148,12 +148,15 @@ body {
    отдых»: соломенный фон, тёмная кромка, красный зигзаг и ромбы). Сначала узор стоял на
    разделителях — три полосы на главной утяжеляли страницу. */
 html{position:relative;min-height:100%}
-html::before,html::after{
-  content:"";position:absolute;left:0;right:0;height:8px;z-index:5;pointer-events:none;opacity:.75;
+html::before,body::after{
+  content:"";height:8px;z-index:5;pointer-events:none;opacity:.75;
   background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='10'><rect width='16' height='10' fill='%23e6d3a6'/><path d='M0 1.5H16M0 8.5H16' stroke='%2362442c' stroke-width='1'/><path d='M0 2.9H16M0 7.1H16' stroke='%23a64c34' stroke-width='.7'/><path d='M0 6.2L4 3.8L8 6.2L12 3.8L16 6.2' fill='none' stroke='%23a64c34' stroke-width='.9'/><path d='M4 4.6L4.9 5.5L4 6.4L3.1 5.5ZM12 4.6L12.9 5.5L12 6.4L11.1 5.5Z' fill='%2362442c'/></svg>") repeat-x center/13px 8px;
 }
-html::before{top:0}
-html::after{bottom:0}
+html::before{position:absolute;top:0;left:0;right:0}
+/* нижняя — в потоке, последней строкой body (flex-колонка) поверх низа каравана: так она
+   всегда в самом конце, даже когда страница дорастает (фото на странице фотографий
+   подгружаются по мере прокрутки, и привязанная к краю полоса оставалась посередине) */
+body::after{display:block;flex:none;align-self:stretch;margin-top:-8px;position:relative}
 
 /* ====================================================================
    CONTENT BLOCKS
