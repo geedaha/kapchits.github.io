@@ -1,6 +1,8 @@
-/* Караван внизу страницы (20.10.2026).
- * Пустыня в перспективе: пастух ведёт двух верблюдов по ложбине между барханами к
- * оазису у горизонта; оазис дрожит в мареве и, когда караван подходит, тает — мираж.
+/* Караван внизу страницы (20.10.2026; дождь вместо солнца — 10.12.2026).
+ * Пустыня в перспективе: пастух ведёт двух верблюдов по ложбине между барханами
+ * туда, где у горизонта идёт дождь. Сомалийский кочевник — roob raac, «идущий за
+ * дождём»: стада кочуют не к солнцу и не к миражу, а к пастбищу, где прошли дожди
+ * gu' и dayr. Под тучей — акации и свежая трава.
  * Карандашный эскиз на холсте, без библиотек. Рисует только пока полоса видна;
  * при prefers-reduced-motion — один неподвижный кадр. По нажатию на караван —
  * пословица о верблюдах (тексты из data/proverbs.json, см. partials/caravan.html).
@@ -97,27 +99,29 @@
     return { X: lerp(a.X, b.X, t), z: lerp(a.z, b.z, t) };
   }
 
-  /* оазис рисуется один раз в отдельный холст, а марево — построчным сдвигом */
+  /* пастбище под дождём рисуется один раз в отдельный холст: акации-зонтики и трава */
   function buildOasis() {
     var s = f / OASIS_Z, oW = Math.ceil(16 * s + 120), oH = Math.ceil(12 * s + 30), base = oH - 12;
     var c = document.createElement("canvas"); c.width = oW * dpr; c.height = oH * dpr;
-    var o = c.getContext("2d"); o.scale(dpr, dpr); o.lineCap = "round"; o.strokeStyle = "rgb(140,128,104)";
-    function palm(x, hgt, lean, seed) {
-      var r = rnd(seed), top = { x: x + lean, y: base - hgt };
-      o.lineWidth = 1; o.beginPath(); o.moveTo(x, base); o.quadraticCurveTo(x + lean * .2, base - hgt * .55, top.x, top.y); o.stroke();
-      o.lineWidth = .8;
-      for (var k = 0; k < 6; k++) {
-        var ang = -Math.PI + k * Math.PI / 5 + (r() - .5) * .3, len = hgt * (.42 + r() * .2);
-        o.beginPath(); o.moveTo(top.x, top.y);
-        o.quadraticCurveTo(top.x + Math.cos(ang) * len * .6, top.y + Math.sin(ang) * len * .6 - len * .25,
-                           top.x + Math.cos(ang) * len, top.y + Math.sin(ang) * len * .4 + len * .25);
-        o.stroke();
-      }
+    var o = c.getContext("2d"); o.scale(dpr, dpr); o.lineCap = "round";
+    function acacia(x, hgt, wid, seed) {
+      var r = rnd(seed), top = base - hgt;
+      o.strokeStyle = "rgb(128,118,96)"; o.lineWidth = 1;
+      o.beginPath(); o.moveTo(x, base); o.quadraticCurveTo(x + (r() - .5) * 3, base - hgt * .5, x, top + 2);
+      o.moveTo(x, base - hgt * .55); o.lineTo(x - wid * .3, top + 2); o.moveTo(x, base - hgt * .6); o.lineTo(x + wid * .32, top + 2); o.stroke();
+      o.strokeStyle = "rgb(112,132,92)"; o.lineWidth = .9;   // плоская крона-зонтик
+      o.beginPath(); o.moveTo(x - wid / 2, top + 2);
+      for (var k = 1; k <= 6; k++) o.lineTo(x - wid / 2 + k * wid / 6, top + 2 - (k % 2 ? 2.2 + r() : .8 + r() * .6));
+      o.lineTo(x + wid / 2, top + 2.5); o.quadraticCurveTo(x, top + 4.5, x - wid / 2, top + 2); o.stroke();
     }
     var cx = oW / 2;
-    palm(cx - 4, 10 * s, 2, 11); palm(cx + 12, 8 * s, 3, 12); palm(cx - 20, 6 * s, -2, 13); palm(cx + 26, 5 * s, 1, 14);
-    o.lineWidth = .8; o.beginPath(); o.moveTo(cx - 42, base + .5); o.quadraticCurveTo(cx, base - 1, cx + 46, base + .5); o.stroke();
-    o.globalAlpha = .6; o.beginPath(); o.moveTo(cx - 30, base + 3); o.lineTo(cx - 8, base + 3); o.moveTo(cx + 2, base + 3.5); o.lineTo(cx + 30, base + 3.5); o.stroke();
+    acacia(cx - 6, 8 * s, 11 * s, 11); acacia(cx + 18, 6 * s, 8 * s, 12); acacia(cx - 28, 5 * s, 7 * s, 13);
+    o.strokeStyle = "rgb(118,140,96)"; o.lineWidth = .7;   // трава после дождя
+    var rg = rnd(21);
+    for (var g = 0; g < 46; g++) {
+      var gx = cx - 46 + rg() * 92, gy = base + rg() * 4, gh = 1.5 + rg() * 2.5;
+      o.beginPath(); o.moveTo(gx - 1, gy); o.lineTo(gx - 1.6, gy - gh); o.moveTo(gx, gy); o.lineTo(gx + .4, gy - gh * 1.2); o.moveTo(gx + 1, gy); o.lineTo(gx + 1.8, gy - gh * .9); o.stroke();
+    }
     oasis = { c: c, w: oW, h: oH, base: base };
   }
 
@@ -149,34 +153,46 @@
     g.addColorStop(0, "rgba(251,247,239,0)"); g.addColorStop(horizon / H, "rgba(251,247,239,1)"); g.addColorStop(1, "rgb(243,232,210)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-    /* солнце */
+    /* туча с дождём над пастбищем — туда и идёт караван */
     ctx.lineCap = "round"; ctx.lineJoin = "round";
-    var sun = new Path2D(), sr = H * .07, sx = vpX + W * .05 - camX * 2, sy = horizon - H * .16;
-    sun.arc(sx, sy, sr, 0, 7);
-    for (var k = 0; k < 8; k++) { var a = k * Math.PI / 4; sun.moveTo(sx + Math.cos(a) * sr * 1.35, sy + Math.sin(a) * sr * 1.35); sun.lineTo(sx + Math.cos(a) * sr * 1.7, sy + Math.sin(a) * sr * 1.7); }
-    pencil(sun, 5, .8, "rgb(214,190,140)", .55 * reveal);
+    var rp = proj(0, 0, OASIS_Z), cw = Math.max(80, Math.min(160, W * .13)), ccx = rp.x + W * .01, cby = horizon - H * .15;
+    /* туча — цепочка округлых клубов над плоским низом */
+    var cloud = new Path2D(), puffs = [[-.5, .2], [-.3, .3], [-.06, .4], [.2, .32], [.42, .22]];
+    cloud.moveTo(ccx - cw / 2, cby);
+    puffs.forEach(function (b, i) {
+      var x0 = ccx + b[0] * cw, x1 = ccx + (i < 4 ? puffs[i + 1][0] : .5) * cw, ht = b[1] * cw * .55;
+      cloud.bezierCurveTo(x0 - cw * .02, cby - ht, x1 + cw * .02, cby - ht, x1, cby - (i < 4 ? ht * .45 : 0));
+    });
+    cloud.quadraticCurveTo(ccx, cby + 3, ccx - cw / 2, cby); cloud.closePath();
+    pencil(cloud, 5, .8, "rgb(140,150,164)", .65 * reveal, "rgb(176,186,198)");
+    /* завеса дождя: лёгкая тень от тучи до горизонта и редкие косые штрихи */
+    var rg = ctx.createLinearGradient(0, cby, 0, horizon);
+    rg.addColorStop(0, "rgba(150,164,178,.16)"); rg.addColorStop(1, "rgba(150,164,178,.04)");
+    ctx.globalAlpha = reveal; ctx.fillStyle = rg;
+    ctx.beginPath(); ctx.moveTo(ccx - cw * .4, cby); ctx.lineTo(ccx + cw * .4, cby); ctx.lineTo(ccx + cw * .34 - 10, horizon); ctx.lineTo(ccx - cw * .46 - 10, horizon); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1;
+    var rain = new Path2D(), n = Math.round(cw / 11), fall = REDUCE ? 0 : time * 30, span = horizon - cby;
+    for (var k = 0; k < n; k++) {
+      var rx = ccx - cw * .38 + (k + .5) * cw * .76 / n + noise(k, 7) * 4;
+      for (var j = 0; j < 3; j++) {           // по три капли-штриха на струю, падают сверху вниз
+        var y = cby + 3 + ((fall + j * span / 3 + noise(k, 9) * span) % span + span) % span, len = 6;
+        if (y + len > horizon) continue;
+        var sl = 10 / span;                   // косой ветер
+        rain.moveTo(rx - (y - cby) * sl, y); rain.lineTo(rx - (y + len - cby) * sl, y + len);
+      }
+    }
+    pencil(rain, 6, .6, "rgb(130,146,164)", .55 * reveal);
 
     /* где караван сейчас */
     var walking = cycle < WALK, dMan = walking ? (cycle / WALK) * (L - 2) + GAP2 : L + 50;
     var tMan = clamp(dMan / L, 0, 1);
-    var oasisA = walking ? 1 - clamp((tMan - .66) / .2, 0, 1) : clamp((cycle - WALK) / PAUSE, 0, 1);
     var caravanA = (walking ? clamp(cycle / 3, 0, 1) * (1 - clamp((tMan - .86) / .12, 0, 1)) : 0) * clamp((reveal - .5) * 2, 0, 1);
 
-    /* оазис в мареве и его отражение */
+    /* пастбище под дождём (не мираж — не дрожит и не тает) */
     if (oasis) {
-      var op = proj(0, 0, OASIS_Z), x0 = op.x - oasis.w / 2, y0 = op.y - oasis.base;
-      var still = REDUCE ? 0 : 1;
-      ctx.globalAlpha = .8 * oasisA * reveal;
-      for (var r2 = 0; r2 < oasis.h; r2 += 2) {
-        var amp = .4 + 2.4 * Math.pow(r2 / oasis.h, 2);
-        ctx.drawImage(oasis.c, 0, r2 * dpr, oasis.w * dpr, 2 * dpr, x0 + Math.sin(time * 2.3 + r2 * .45) * amp * still, y0 + r2, oasis.w, 2);
-      }
-      for (var r3 = 0; r3 < 16; r3++) {
-        ctx.globalAlpha = .26 * (1 - r3 / 16) * oasisA * reveal;
-        var sy2 = oasis.base - r3 - 1;
-        if (sy2 < 0) break;
-        ctx.drawImage(oasis.c, 0, sy2 * dpr, oasis.w * dpr, dpr, x0 + Math.sin(time * 3 + r3 * .8) * (1.5 + r3 * .18) * still, y0 + oasis.base + r3 + 1, oasis.w, 1);
-      }
+      var op = proj(0, 0, OASIS_Z);
+      ctx.globalAlpha = .85 * reveal;
+      ctx.drawImage(oasis.c, op.x - oasis.w / 2, op.y - oasis.base, oasis.w, oasis.h);
       ctx.globalAlpha = 1;
     }
 
