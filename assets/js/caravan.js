@@ -3,6 +3,11 @@
  * туда, где у горизонта идёт дождь. Сомалийский кочевник — roob raac, «идущий за
  * дождём»: стада кочуют не к солнцу и не к миражу, а к пастбищу, где прошли дожди
  * gu' и dayr. Под тучей — акации и свежая трава.
+ * Сцены (10.12.2026), при каждой загрузке одна наугад; для проверки — ?caravan=<имя>:
+ *   graze   — выпас: юноша ведёт двух верблюдов с деревянными колоколами koor;
+ *   migrate — откочёвка: женщина ведёт верблюдов, на первом разобранная хижина aqal
+ *             (дуги жердей и циновки), на втором циновки и плетёные сосуды для воды;
+ *   sahan   — разведчик один идёт к далёкой грозе искать, где прошёл дождь.
  * Карандашный эскиз на холсте, без библиотек. Рисует только пока полоса видна;
  * при prefers-reduced-motion — один неподвижный кадр. По нажатию на караван —
  * пословица о верблюдах (тексты из data/proverbs.json, см. partials/caravan.html).
@@ -36,8 +41,28 @@
     manBody: new Path2D("M0,-32 C0.5,-27 0.8,-22 0.5,-17 M-11,-30 L11,-27.5 c1.5,0 2,-1.5 1,-2.5 M0.3,-30 C-3,-29 -6,-29 -8,-29.6 M0.6,-29.5 C3,-28.5 5.5,-28 7.5,-28"),
     manHead: new Path2D("M3.5,-35 A3,3 0 1 1 3.49,-35.2"),
     macawiis: new Path2D("M-3,-18 L3.5,-18 L4.5,-7 L-4,-7 Z"),
-    manLeg: new Path2D("M0,0 L0.5,7 l2,0")
+    manLeg: new Path2D("M0,0 L0.5,7 l2,0"),
+    /* женщина: платье до щиколоток, платок на голове и плечах, рука с верёвкой назад */
+    womanDress: new Path2D("M-3,-31 L3.5,-31 C5,-24 6.5,-12 7.5,-4 L-6.5,-4 C-5.5,-12 -4.5,-24 -3,-31 Z"),
+    womanScarf: new Path2D("M-3.2,-32 C-3.8,-38.5 4.5,-39.8 4.3,-33.5 C4.6,-30.5 5.2,-28.5 6,-26.5 M-3.2,-32 C-4.2,-30 -5,-28.5 -6,-26.5"),
+    womanArm: new Path2D("M-2,-28.5 C-4.5,-26 -6.5,-24.5 -8,-23.5"),
+    /* колокол koor под шеей верблюда: ремешок и деревянная трапеция */
+    koor: new Path2D("M0,0 L0,4 M-2,4 L2,4 L2.8,9 L-2.8,9 Z"),
+    /* поклажа (в координатах верблюда, горб ≈ (22,-48)) */
+    aqal: new Path2D("M-3,-46 C7,-67 35,-67 47,-47 M1,-48 C10,-63 32,-63 43,-48 M9,-47 C9,-56 13,-59 23,-59 C33,-59 37,-56 37,-47 M15,-48 L17,-58 M29,-48 L27,-58"),
+    mats: new Path2D("M11,-47 C12,-54 32,-54 34,-46 M16,-47 L18,-53 M28,-47 L27,-53"),
+    vessels: new Path2D("M24,-47 L24,-37 M22.5,-37 L25.5,-37 L25.5,-34 C30,-32 31,-24 29,-17 C27.5,-13 20.5,-13 19,-17 C17,-24 18,-32 22.5,-34 Z M19.5,-24 C22.5,-22.5 25.5,-22.5 28.5,-24")
   };
+  var SCENES = {
+    graze:   { lead: "man",   camels: [{ bell: 1 }, { bell: 1 }] },
+    migrate: { lead: "woman", camels: [{ load: "aqal", bell: 1 }, { load: "water", bell: 1 }] },
+    sahan:   { lead: "man",   camels: [], storm: true }
+  };
+  var SCENE = (function () {
+    var names = Object.keys(SCENES), q = (location.search.match(/[?&]caravan=(\w+)/) || [])[1];
+    return SCENES[q] ? q : names[Math.floor(Math.random() * names.length)];
+  })();
+  root.setAttribute("data-scene", SCENE);
   var SAND = [200, 169, 106], INK = [91, 74, 51], FAR = [150, 164, 178];
 
   /* штрих карандашом: два прохода с небольшим сдвигом */
@@ -182,6 +207,16 @@
       }
     }
     pencil(rain, 6, .6, "rgb(130,146,164)", .55 * reveal);
+    /* в сцене разведчика — далёкая гроза: изредка молния из тучи */
+    if (SCENES[SCENE].storm && !REDUCE) {
+      var per = 5.5, tf = time % per, flash = tf < .12 || (tf > .22 && tf < .3);
+      if (flash) {
+        var bolt = new Path2D(), bi = Math.floor(time / per), bx = ccx + noise(bi, 4) * cw * .5, by = cby + 2, segs = 5;
+        bolt.moveTo(bx, by);
+        for (var b = 1; b <= segs; b++) { bx += (b % 2 ? 1 : -1) * (4 + 5 * Math.abs(noise(bi * 7 + b, 5))) - 2; by = cby + 2 + (horizon - cby - 3) * b / segs; bolt.lineTo(bx, by); }
+        pencil(bolt, 8, 1.3, "rgb(196,170,96)", .85 * reveal);
+      }
+    }
 
     /* где караван сейчас */
     var walking = cycle < WALK, dMan = walking ? (cycle / WALK) * (L - 2) + GAP2 : L + 50;
@@ -207,23 +242,31 @@
     steps.forEach(function (s) { items.push({ z: s.z, f: function () { drawStep(s); } }); });
     hits = null;
     if (caravanA > 0) {
-      var man = at(dMan), c1 = at(dMan - GAP1), c2 = at(dMan - GAP2), phase = dMan;
-      if (walking && dMan - lastStep > .8) { lastStep = dMan; steps.push({ X: man.X - .3, z: man.z, t: clock }, { X: c1.X + .4, z: c1.z, t: clock }, { X: c2.X + .2, z: c2.z, t: clock }); if (steps.length > 150) steps.splice(0, 3); }
-      var fig = [
-        { k: "camel", w: c2, seed: 31, ph: phase * 3.9 + 1.3 },
-        { k: "camel", w: c1, seed: 32, ph: phase * 3.9 },
-        { k: "man", w: man, seed: 33, ph: phase * 5.2 }
-      ];
+      var sc = SCENES[SCENE], phase = dMan, fig = [];
+      sc.camels.slice().reverse().forEach(function (c, i, arr) {
+        var gap = GAP1 + (arr.length - 1 - i) * (GAP2 - GAP1);
+        fig.push({ k: "camel", w: at(dMan - gap), seed: 31 + i, ph: phase * 3.9 + (arr.length - 1 - i) * 1.3, load: c.load, bell: c.bell });
+      });
+      fig.push({ k: sc.lead, w: at(dMan), seed: 33, ph: phase * 5.2 });
+      if (walking && dMan - lastStep > .8) {
+        lastStep = dMan;
+        fig.forEach(function (F, i) { steps.push({ X: F.w.X + (i % 2 ? .4 : -.3), z: F.w.z, t: clock }); });
+        if (steps.length > 150) steps.splice(0, fig.length);
+      }
       fig.forEach(function (F) {
         F.p = proj(F.w.X, 0, F.w.z);
         items.push({ z: F.w.z, f: function () { drawFigure(F, caravanA); } });
       });
-      items.push({ z: c1.z - .05, f: function () { rope(fig[0], [66, -44], fig[1], [1, -27], caravanA); rope(fig[1], [66, -44], fig[2], [-8, -29.6], caravanA); } });
-      var pu = function (F) { return F.p.s * U; };
+      for (var ri = 0; ri + 1 < fig.length; ri++) (function (A, B) {
+        items.push({ z: Math.min(A.w.z, B.w.z) - .05, f: function () { rope(A, [66, -44], B, B.k === "camel" ? [1, -27] : B.k === "woman" ? [-8, -23.5] : [-8, -29.6], caravanA); } });
+      })(fig[ri], fig[ri + 1]);
+      var pu = function (F) { return F.p.s * U; }, half = function (F) { return F.k === "camel" ? 35 : 12; }, lead = fig[fig.length - 1];
       hits = {
-        x0: fig[0].p.x - 35 * pu(fig[0]), x1: fig[2].p.x + 12 * pu(fig[2]),
-        y0: Math.min.apply(null, fig.map(function (F) { return F.p.y - 48 * pu(F); })), y1: fig[0].p.y + 4,
-        head: { x: fig[2].p.x, y: fig[2].p.y - 38 * pu(fig[2]) }
+        x0: Math.min.apply(null, fig.map(function (F) { return F.p.x - half(F) * pu(F); })),
+        x1: Math.max.apply(null, fig.map(function (F) { return F.p.x + half(F) * pu(F); })),
+        y0: Math.min.apply(null, fig.map(function (F) { return F.p.y - (F.load === "aqal" ? 64 : 48) * pu(F); })),
+        y1: Math.max.apply(null, fig.map(function (F) { return F.p.y; })) + 4,
+        head: { x: lead.p.x, y: lead.p.y - 38 * pu(lead) }
       };
     }
     items.sort(function (a, b) { return b.z - a.z; }).forEach(function (it) { it.f(); });
@@ -298,14 +341,24 @@
       });
       pencil(P.camel, F.seed, lw, col, a, fill);
       pencil(P.camelX, F.seed + 5, lw * .75, col, a * .8);
+      if (F.load === "aqal") pencil(P.aqal, F.seed + 7, lw * .85, col, a, fill);
+      if (F.load === "water") { pencil(P.mats, F.seed + 7, lw * .85, col, a, fill); pencil(P.vessels, F.seed + 8, lw * .8, col, a, fill); }
+      if (F.bell) { ctx.save(); ctx.translate(49, -24); ctx.rotate(Math.sin(F.ph * .5) * .3); pencil(P.koor, F.seed + 9, lw * .8, col, a * .9, fill); ctx.restore(); }
     } else {
       [[-1, -7, 1, 1], [1.5, -7, -1, .7]].forEach(function (L2) {
         ctx.save(); ctx.translate(L2[0], L2[1]); ctx.rotate(sw * .3 * L2[2]); pencil(P.manLeg, F.seed + L2[0], lw, col, a * L2[3]); ctx.restore();
       });
       ctx.translate(0, Math.abs(Math.cos(F.ph)) * -.7);
-      pencil(P.macawiis, F.seed + 1, lw * .9, col, a, fill);
-      pencil(P.manBody, F.seed + 2, lw, col, a);
-      pencil(P.manHead, F.seed + 3, lw, col, a);
+      if (F.k === "woman") {
+        pencil(P.womanDress, F.seed + 1, lw * .9, col, a, fill);
+        pencil(P.womanArm, F.seed + 2, lw, col, a);
+        pencil(P.manHead, F.seed + 3, lw, col, a);
+        pencil(P.womanScarf, F.seed + 4, lw * .85, col, a);
+      } else {
+        pencil(P.macawiis, F.seed + 1, lw * .9, col, a, fill);
+        pencil(P.manBody, F.seed + 2, lw, col, a);
+        pencil(P.manHead, F.seed + 3, lw, col, a);
+      }
     }
     ctx.restore();
   }
@@ -322,6 +375,7 @@
 
   /* ---------- пословица по нажатию на караван ---------- */
   var pIdx = 0, hideT = 0;
+  if (SCENES[SCENE].storm) PROVERBS.forEach(function (p, i) { if (/\bsahan\b/.test(p[0])) pIdx = i; });
   function hideBubble() { clearTimeout(hideT); bubble.classList.remove("on"); }
   function onCaravan(e) {
     if (!hits) return false;
