@@ -12,7 +12,12 @@
  *             и с песней выливают воду в деревянное корыто на кольях, верблюд пьёт,
  *             второй ждёт очереди (A. A. Elmi, ODI 1989);
  *   fire    — вечер у огня: у хижины aqal старший рассказывает сказку двум детям,
- *             рядом лежит верблюд, над пустыней месяц и звёзды.
+ *             рядом лежит верблюд, над пустыней месяц и звёзды;
+ *   camp    — вечер в стане: у хижины женщина с сосудом для молока, юноша гонит
+ *             верблюдицу с верблюжонком к ограде из колючих веток (xero), за оградой
+ *             лежит верблюд, из хижины тянется дымок;
+ *   goats   — ребёнок с палкой пасёт коз (мелкий скот пасут женщины, дети и старики),
+ *             козы щиплют траву и поднимают головы.
  * Карандашный эскиз на холсте, без библиотек. Рисует только пока полоса видна;
  * при prefers-reduced-motion — один неподвижный кадр. По нажатию на караван —
  * пословица о верблюдах (тексты из data/proverbs.json, см. partials/caravan.html).
@@ -58,6 +63,15 @@
     mats: new Path2D("M11,-47 C12,-54 32,-54 34,-46 M16,-47 L18,-53 M28,-47 L27,-53"),
     camelDrink: new Path2D("M0,-30 C6,-40 14,-48 22,-48 C30,-48 34,-40 38,-34 C42,-31 47,-30 51,-27 C55,-24 58,-21 61,-19 L64,-16 C65,-14 63,-13 61,-14 C57,-15 53,-17 49,-18 C46,-19 44,-20 42,-20 C34,-18 18,-18 8,-20 C3,-22 1,-25 0,-30 Z"),
     camelRest: new Path2D("M84,-12 C88,-22 98,-26 106,-26 C114,-26 118,-20 122,-16 C126,-14 130,-18 134,-24 C136,-28 139,-30 143,-30 L148,-28 C149,-26 147,-25 145,-25 C142,-24 140,-20 137,-15 C134,-10 130,-6 124,-4 L114,-2 C104,-1 92,-1 86,-3 C84,-6 83,-9 84,-12 Z M98,-23 C102,-25 108,-25 112,-22"),
+    /* хижина aqal: купол из жердей под циновками и тёмный вход */
+    hut: new Path2D("M-86,0 C-86,-38 -26,-38 -26,0 M-80,-14 C-70,-22 -42,-22 -32,-14 M-84,-6 C-72,-12 -40,-12 -28,-6 M-66,-29 C-58,-31.5 -54,-31.5 -46,-29"),
+    hutDoor: new Path2D("M-50,0 L-50,-12 C-50,-16 -40,-16 -40,-12 L-40,0 Z"),
+    /* коза: туловище с поднятым хвостиком, ноги, голова на шее (шея крепится в точке 19,-11) */
+    goat: new Path2D("M1,-12 C1,-15.5 4,-16.5 8,-16 C11,-15.5 14,-16.5 17,-16 C20,-15.5 21.5,-13.5 21,-11 C20.5,-8.5 18,-7.5 15,-8 C12,-7 8,-7 5,-7.5 C2.5,-8 1,-9.5 1,-12 Z M1.5,-14.5 L-1,-18"),
+    goatLegs: new Path2D("M16,-8 L16.5,-4 L16,0 M18.5,-8.5 L19,-4 L18.5,0 M3,-8 L1.5,-4 L2.5,0 M5.5,-7.5 L4.5,-4 L5.5,0"),
+    goatHead: new Path2D("M-2,1.5 L1.5,-6 M2.5,1 L4.5,-2.8 M1.5,-6 C4,-7.5 6,-6.5 9.5,-4 C10.5,-3 9.8,-1.8 8.5,-2 L4.5,-2.5 C3,-2.8 2,-4 1.5,-6 Z M2.5,-5 L-0.5,-2.5 M2,-6.5 C1.5,-9.5 -0.5,-11 -2.5,-10.5 M8.5,-2 L8,0.3"),
+    /* сосуд для молока: плетёный, с крышкой */
+    milkPot: new Path2D("M6.5,-24 L9.5,-24 L10,-21.5 C12,-19.5 12,-12.5 10.5,-11 L5.5,-11 C4,-12.5 4,-19.5 6,-21.5 Z M6.5,-24 L8,-25.5 L9.5,-24 M4.6,-16 L11.4,-16"),
     vessels: new Path2D("M24,-47 L24,-37 M22.5,-37 L25.5,-37 L25.5,-34 C30,-32 31,-24 29,-17 C27.5,-13 20.5,-13 19,-17 C17,-24 18,-32 22.5,-34 Z M19.5,-24 C22.5,-22.5 25.5,-22.5 28.5,-24")
   };
   var SCENES = {
@@ -65,7 +79,9 @@
     migrate: { lead: "woman", camels: [{ load: "aqal", bell: 1 }, { load: "water", bell: 1 }] },
     sahan:   { lead: "man",   camels: [], storm: true },
     well:    { still: "well", sky: "clear" },
-    fire:    { still: "fire", sky: "night" }
+    fire:    { still: "fire", sky: "night" },
+    camp:    { still: "camp", sky: "dusk" },
+    goats:   { still: "goats" }
   };
   var SCENE = (function () {
     var names = Object.keys(SCENES), q = (location.search.match(/[?&]caravan=(\w+)/) || [])[1];
@@ -190,6 +206,7 @@
     ctx.lineCap = "round"; ctx.lineJoin = "round";
     var SC = SCENES[SCENE];
     if (SC.sky === "night") drawNight(time, reveal);
+    if (SC.sky === "dusk") drawDusk(reveal);
     /* туча с дождём над пастбищем — туда и идёт караван */
     if (!SC.sky) {
     var rp = proj(0, 0, OASIS_Z), cw = Math.max(80, Math.min(160, W * .13)), ccx = rp.x + W * .01, cby = horizon - H * .15;
@@ -284,9 +301,9 @@
       };
     }
     if (SC.still && STILL) {
-      var sa = clamp((reveal - .5) * 2, 0, 1), sp = proj(STILL.X, 0, STILL.z), su = sp.s * U, ext = STILL_EXT[SC.still];
+      var sa = clamp((reveal - .5) * 2, 0, 1), sp = proj(STILL.X, 0, STILL.z), su = sp.s * U * STILL.k, ext = STILL_EXT[SC.still];
       STILL.p = sp;
-      items.push({ z: STILL.z, f: function () { (SC.still === "well" ? drawWell : drawFire)(sp, su, time, sa); } });
+      items.push({ z: STILL.z, f: function () { DRAW_STILL[SC.still](sp, su, time, sa); } });
       hits = { x0: sp.x + ext[0] * su, x1: sp.x + ext[1] * su, y0: sp.y + ext[2] * su, y1: sp.y + 4,
                head: { x: sp.x + ext[3] * su, y: sp.y + ext[2] * su } };
     }
@@ -296,11 +313,12 @@
   /* ---------- неподвижные сцены: водопой и вечер у огня ---------- */
   /* место сцены в мире: на ложбине пути, ближе к зрителю; ext — рамка в единицах фигур
      [левый край, правый край, верх, x пузыря с пословицей] */
-  var STILL = null, STILL_Z = 12, STILL_EXT = { well: [-64, 188, -52, -40], fire: [-86, 150, -40, 2] };
+  var STILL = null, STILL_EXT = { well: [-64, 188, -52, -40], fire: [-86, 150, -40, 2], camp: [-96, 262, -50, 60], goats: [-40, 136, -30, 40] },
+      STILL_ZS = { camp: 12.5, goats: 9 }, STILL_SC = { goats: 1.6 }, DRAW_STILL = { well: drawWell, fire: drawFire, camp: drawCamp, goats: drawGoats };
   function placeStill() {
     var sc = SCENES[SCENE]; if (!sc.still) { STILL = null; return; }
-    var e = STILL_EXT[sc.still], mid = (e[0] + e[1]) / 2, sx = W * (W < 600 ? .5 : .42);
-    STILL = { z: STILL_Z, X: (sx - vpX) * STILL_Z / f - mid * U };
+    var e = STILL_EXT[sc.still], mid = (e[0] + e[1]) / 2, sx = W * (W < 600 ? .5 : .42), z = STILL_ZS[sc.still] || 12, k = STILL_SC[sc.still] || 1;
+    STILL = { z: z, k: k, X: (sx - vpX) * z / f - mid * U * k };
   }
 
   function ink(z) { var t = depthT(z); return { col: mix(INK, FAR, t), fill: mix(SAND, FAR, t) }; }
@@ -351,7 +369,7 @@
   function drawWell(p, u, time, a) {
     if (a <= 0) return;
     var T = REDUCE ? 0 : time;
-    group(p, u, STILL_Z, function (lw, col, fill) {
+    group(p, u, STILL.z, function (lw, col, fill) {
       /* второй верблюд ждёт очереди, первый пьёт из корыта */
       camelAt(186, true, P.camel, lw, col, fill, a * .75, 41, T * 1.1);
       camelAt(114, true, P.camelDrink, lw, col, fill, a, 42, T * 1.7 + 1);
@@ -396,10 +414,10 @@
   function drawFire(p, u, time, a) {
     if (a <= 0) return;
     var T = REDUCE ? 0 : time;
-    group(p, u, STILL_Z, function (lw, col, fill) {
+    group(p, u, STILL.z, function (lw, col, fill) {
       /* хижина aqal: купол из жердей под циновками, тёмный вход */
-      pencil(new Path2D("M-86,0 C-86,-38 -26,-38 -26,0 M-80,-14 C-70,-22 -42,-22 -32,-14 M-84,-6 C-72,-12 -40,-12 -28,-6 M-66,-29 C-58,-31.5 -54,-31.5 -46,-29"), 61, lw, col, a, fill);
-      ctx.globalAlpha = a * .35; ctx.fillStyle = col; ctx.fill(new Path2D("M-50,0 L-50,-12 C-50,-16 -40,-16 -40,-12 L-40,0 Z")); ctx.globalAlpha = 1;
+      pencil(P.hut, 61, lw, col, a, fill);
+      ctx.globalAlpha = a * .35; ctx.fillStyle = col; ctx.fill(P.hutDoor); ctx.globalAlpha = 1;
       /* верблюд лежит, подогнув ноги */
       pencil(P.camelRest, 62, lw, col, a * .85, fill);
       pencil(new Path2D("M92,-2 L96,0 L106,0 M118,-3 L122,0 L132,0"), 63, lw * .8, col, a * .8);
@@ -426,6 +444,131 @@
       person({ x: 44, sit: 1, s: .72, dir: -1, lean: .5, hands: [[38, -7], [37, -8]] }, 72, lw, col, fill, a);
       person({ x: 56, sit: 1, s: .66, dir: -1, lean: .8, nod: REDUCE ? 0 : Math.sin(T * .7 + 1) * .3, hands: [[51, -6.5]] }, 73, lw, col, fill, a * .9);
     });
+  }
+
+  /* идущий человек лицом влево: ноги шагают, палка на плечах, как у пастухов каравана */
+  function walkerAt(x, y, ph, lw, col, fill, a, seed) {
+    var sw = Math.sin(ph);
+    ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1);
+    [[-1, -7, 1, 1], [1.5, -7, -1, .7]].forEach(function (L2) {
+      ctx.save(); ctx.translate(L2[0], L2[1]); ctx.rotate(sw * .3 * L2[2]); pencil(P.manLeg, seed + L2[0], lw, col, a * L2[3]); ctx.restore();
+    });
+    ctx.translate(0, Math.abs(Math.cos(ph)) * -.7);
+    pencil(P.macawiis, seed + 1, lw * .9, col, a, fill);
+    pencil(P.manBody, seed + 2, lw, col, a);
+    pencil(P.manHead, seed + 3, lw, col, a);
+    ctx.restore();
+  }
+
+  /* идущий верблюд лицом влево; s — размер (верблюжонок меньше) */
+  function walkCamelAt(ox, y, s, ph, lw, col, fill, a, seed, bell) {
+    var sw = Math.sin(ph), l = lw / s;
+    ctx.save(); ctx.translate(ox, y - Math.abs(Math.cos(ph)) * .6 * s); ctx.scale(-s, s);
+    [[40, -20, 1, P.legF, 1], [11, -20, 1, P.legH, 1], [37, -20, -1, P.legF, .7], [8, -20, -1, P.legH, .7]].forEach(function (L2) {
+      ctx.save(); ctx.translate(L2[0], L2[1]); ctx.rotate(sw * .2 * L2[2]); pencil(L2[3], seed + L2[0], l, col, a * L2[4]); ctx.restore();
+    });
+    pencil(P.camel, seed, l, col, a, fill);
+    pencil(P.camelX, seed + 5, l * .75, col, a * .8);
+    if (bell) { ctx.save(); ctx.translate(49, -24); ctx.rotate(Math.sin(ph * .5) * .3); pencil(P.koor, seed + 9, l * .8, col, a * .9, fill); ctx.restore(); }
+    ctx.restore();
+  }
+
+  /* ограда xero из срубленных колючих кустов: ветки веером, с шипами, переплетены */
+  function thorns(x0, x1, seed) {
+    var r = rnd(seed), b = new Path2D(), x;
+    for (x = x0 + 3; x < x1 - 3; x += 6 + r() * 4) {
+      var h = 14 + r() * 9;
+      for (var k = 0; k < 3; k++) {
+        var ang = -.95 + k * .95 + (r() - .5) * .5, len = h * (.7 + r() * .4),
+            ex = x + Math.sin(ang) * len, ey = -Math.cos(ang) * len, mx = x + Math.sin(ang) * len * .55, my = ey * .55;
+        b.moveTo(x, 0); b.quadraticCurveTo(x + Math.sin(ang) * len * .2, ey * .6, ex, ey);
+        b.moveTo(mx, my); b.lineTo(mx + (k - 1 || (r() < .5 ? -1 : 1)) * (2 + r() * 2), my - 1.5 - r() * 2);
+      }
+    }
+    for (var row = 0; row < 2; row++) {
+      var ry = -5 - row * 7;
+      b.moveTo(x0, ry);
+      for (x = x0; x < x1; x += 6) b.quadraticCurveTo(x + 3, ry - 3 * r(), x + 6, ry + r() * 2 - 1);
+    }
+    return b;
+  }
+
+  /* Вечер в стане: женщина у хижины с сосудом для молока, юноша гонит верблюдицу
+     с верблюжонком к ограде xero, за оградой лежит верблюд, над хижиной дымок */
+  function drawCamp(p, u, time, a) {
+    if (a <= 0) return;
+    var T = REDUCE ? 0 : time;
+    group(p, u, STILL.z, function (lw, col, fill) {
+      ctx.save(); ctx.translate(-10, 0);
+      pencil(P.hut, 61, lw, col, a, fill);
+      ctx.globalAlpha = a * .35; ctx.fillStyle = col; ctx.fill(P.hutDoor); ctx.globalAlpha = 1;
+      var sm = new Path2D();
+      for (var k = 0; k < 2; k++) {
+        sm.moveTo(-56 + k * 3, -30);
+        for (var yy = -32; yy >= -60 + k * 12; yy -= 2) sm.lineTo(-56 + k * 3 + Math.sin(yy * .25 + T * 1.3 + k) * 1.6 - (yy + 30) * .25, yy);
+      }
+      pencil(sm, 101, lw * .6, "rgb(150,150,160)", a * .35);
+      ctx.restore();
+      /* женщина у входа держит сосуд с молоком */
+      ctx.save(); ctx.translate(-26, 0);
+      pencil(new Path2D("M-1,-7 L-1.5,0 l2,0 M1.5,-7 L2,0 l2,0"), 102, lw, col, a);
+      pencil(P.womanDress, 103, lw * .9, col, a, fill);
+      pencil(P.manHead, 104, lw, col, a);
+      pencil(P.womanScarf, 105, lw * .85, col, a);
+      pencil(new Path2D("M2,-28.5 C4,-26 5.5,-23.5 7,-21.5"), 106, lw, col, a);
+      pencil(P.milkPot, 107, lw * .8, col, a, fill);
+      ctx.restore();
+      /* ограда: дальняя сторона бледнее и выше, за ней лежит верблюд; в ближней — проход */
+      ctx.save(); ctx.translate(0, -6); pencil(thorns(-8, 172, 109), 109, lw * .5, col, a * .4); ctx.restore();
+      ctx.save(); ctx.translate(-66, -5); pencil(P.camelRest, 108, lw, col, a * .6, fill); ctx.restore();
+      pencil(thorns(-14, 102, 110), 110, lw * .6, col, a * .8);
+      pencil(thorns(124, 176, 111), 111, lw * .6, col, a * .8);
+      /* юноша с палкой гонит верблюдицу с верблюжонком к проходу; потом всё сначала */
+      var per = 24, q = REDUCE ? .45 : (T % per) / per, ox = lerp(208, 176, q), ph = (208 - ox) * .6;
+      var da = a * clamp(q / .08, 0, 1) * clamp((1 - q) / .1, 0, 1);
+      walkCamelAt(ox + 32, 3, .55, ph * 1.3 + 1, lw, col, fill, da, 113);
+      walkCamelAt(ox, 2, 1, ph, lw, col, fill, da, 112, 1);
+      walkerAt(ox + 44, 3, ph * 1.3 + 2, lw, col, fill, da, 114);
+    });
+  }
+
+  /* Ребёнок пасёт коз: козы щиплют траву и время от времени поднимают головы */
+  function drawGoats(p, u, time, a) {
+    if (a <= 0) return;
+    var T = REDUCE ? 0 : time;
+    group(p, u, STILL.z, function (lw, col, fill) {
+      var tf = new Path2D(), r = rnd(121);
+      for (var x = -12; x < 138; x += 5 + r() * 5) {
+        var gy = r() * 2;
+        tf.moveTo(x - 1, gy); tf.lineTo(x - 1.8, gy - 2 - r() * 1.5); tf.moveTo(x, gy); tf.lineTo(x + .3, gy - 2.5 - r() * 1.5); tf.moveTo(x + 1, gy); tf.lineTo(x + 2, gy - 2 - r());
+      }
+      pencil(tf, 122, lw * .55, "rgb(118,140,96)", a * .8);
+      /* [x, смотрит влево, размер, сдвиг ритма] — меньшая коза — козлёнок */
+      [[0, 0, 1, 0], [30, 0, .95, 2.1], [66, 1, 1.05, 4.3], [90, 0, .7, 1.2], [112, 0, 1, 3.3]].forEach(function (g, i) {
+        var per = 6 + i * 1.3, t = (T + g[3] * 3) % per;
+        var up = clamp((t - per * .62) / .6, 0, 1) * clamp((per - t) / .6, 0, 1);
+        var ang = REDUCE ? (i % 2 ? 1.5 : -.1) : lerp(1.5 + .08 * Math.sin(T * 7 + i), -.1, up);
+        ctx.save(); ctx.translate(g[1] ? g[0] + 21 * g[2] : g[0], 0); ctx.scale(g[1] ? -g[2] : g[2], g[2]);
+        var l = lw / g[2];
+        pencil(P.goatLegs, 130 + i, l, col, a);
+        pencil(P.goat, 135 + i, l, col, a, fill);
+        ctx.save(); ctx.translate(18.5, -12); ctx.rotate(ang); pencil(P.goatHead, 140 + i, l * .9, col, a, fill); ctx.restore();
+        ctx.restore();
+      });
+      /* ребёнок опирается на палку и смотрит за козами */
+      pencil(new Path2D("M-21,0 L-18.5,-27"), 145, lw * .8, col, a);
+      person({ x: -26, s: .7, dir: 1, nod: REDUCE ? 0 : Math.sin(T * .8) * .3, hands: [[-19.7, -14], [-19.4, -17]] }, 146, lw, col, fill, a);
+    });
+  }
+
+  /* сумерки: тёплый свет у горизонта и вечерняя звезда */
+  function drawDusk(reveal) {
+    var g = ctx.createLinearGradient(0, 0, 0, horizon + 6);
+    g.addColorStop(0, "rgba(150,140,170,0)"); g.addColorStop(.6, "rgba(226,170,120," + (.08 * reveal) + ")"); g.addColorStop(1, "rgba(232,160,100," + (.22 * reveal) + ")");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, horizon + 6);
+    var sx = vpX - W * .22, sy = horizon - H * .2, st = new Path2D();
+    st.moveTo(sx - 2.2, sy); st.lineTo(sx + 2.2, sy); st.moveTo(sx, sy - 2.2); st.lineTo(sx, sy + 2.2);
+    pencil(st, 85, .7, "rgb(170,150,120)", .7 * reveal);
   }
 
   /* ночное небо: лёгкие сумерки, месяц и мерцающие звёзды */
@@ -466,7 +609,7 @@
       for (i = i0; i <= i1; i++) floor[i] = Math.max(floor[i], q.y + 1.5);
     }
     if (STILL && STILL.z > z + .3) {
-      var sq = proj(STILL.X, 0, STILL.z), su = sq.s * U, se = STILL_EXT[SCENES[SCENE].still];
+      var sq = proj(STILL.X, 0, STILL.z), su = sq.s * U * STILL.k, se = STILL_EXT[SCENES[SCENE].still];
       var j0 = Math.max(0, Math.floor((sq.x + se[0] * su - 6 + 20) / 7)), j1 = Math.min(n, Math.ceil((sq.x + se[1] * su + 6 + 20) / 7));
       for (i = j0; i <= j1; i++) floor[i] = Math.max(floor[i], sq.y + 1.5);
     }
