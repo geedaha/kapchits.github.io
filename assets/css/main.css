@@ -881,6 +881,9 @@ html.lb-lock, html.lb-lock body{ overflow:hidden; }
 .proverb-more .pm-arrow{ flex:none; color:#a64c34; transition:transform .15s; }
 .proverb-more a:hover .pm-arrow{ transform:translateX(3px); }
 @media (prefers-reduced-motion:reduce){ .proverb-more a:hover .pm-arrow{ transform:none; } }
+/* Та же плашка внутри текста страниц (шорткод more): после абзаца, с отступом */
+.see-more{ margin:16px 0 18px; }
+.see-more + .see-more{ margin-top:-8px; }
 /* На телефоне блок пословицы не прижимается к краям экрана */
 @media (max-width:700px){
   .proverb{ padding:0 14px; }
