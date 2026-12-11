@@ -211,7 +211,7 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
 
 /* Есть подменю → три колонки: lv1 | lv2 | контент */
 .section-wrap:has(.sec-nav.lv2){
-  grid-template-columns:140px 220px minmax(0,1fr);
+  grid-template-columns:140px 170px minmax(0,1fr);
 }
 
 /* Явный класс из шаблонов (подстраховка для браузеров без :has()) */
@@ -402,7 +402,7 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
 /* Ноутбуки: подменю ужимаем, контенту отдаём место */
 @media (max-width:1080px){
   .section-wrap{ grid-template-columns:130px minmax(0,1fr); gap:16px; }
-  .section-wrap:has(.sec-nav.lv2){ grid-template-columns:130px 190px minmax(0,1fr); }
+  .section-wrap:has(.sec-nav.lv2){ grid-template-columns:130px 160px minmax(0,1fr); }
   .section-wrap.no-submenu{ grid-template-columns:130px minmax(0,1fr); }
 }
 
