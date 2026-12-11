@@ -683,19 +683,24 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
   width:132px;
   text-align:center;
 }
+/* 11.12.2026: рамка песочная и лёгкая тень, как у книги на столе — белые обложки
+   (Hubsiimo 2002, Soomaali been 2012) иначе сливаются со страницей; при наведении терракотовая.
+   Белые поля и красная кромка, бывшие в самих сканах, обрезаны в файлах. */
 .book-cover img{
   display:block;
   width:100%;
   height:auto;
-  border:1px solid #dde3ea;
+  border:1px solid #e0d2b4;
   border-radius:2px;
-  background:#fff;
+  background:#fbf7ef;
+  box-shadow:0 2px 8px rgba(90,60,30,.14);
+  transition:border-color .15s, box-shadow .15s;
 }
 .book-cover a{ display:block; border:none; line-height:0; }
-.book-cover a:hover img{ border-color:#2b95ff; }
+.book-cover a:hover img{ border-color:#a64c34; box-shadow:0 3px 12px rgba(90,60,30,.22); }
 .book-cover figcaption{
   margin-top:.4rem;
-  color:#9aa5b1;
+  color:#9a8a72;
   font-size:.78rem;
   line-height:1.35;
 }
