@@ -251,8 +251,12 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
   font-size:.97rem;margin-bottom:1.2rem;
   color:#666;letter-spacing:.03em;
 }
-.breadcrumbs a{color:#007acc;text-decoration:none;transition:color .2s;}
-.breadcrumbs a:hover{color:#00507a;text-decoration:underline;}
+.breadcrumbs a{color:#007acc;text-decoration:none;transition:color .2s, border-color .2s;}
+/* 11.12.2026: при наведении нижняя линия ссылки пропадает (раньше к ней добавлялось ещё
+   и подчёркивание — две линии). Селектор с .right-content — чтобы перебить общее правило ссылок ниже. */
+.breadcrumbs a:hover,
+.right-content .breadcrumbs a:hover,
+.sec-content .breadcrumbs a:hover{color:#00507a;text-decoration:none;border-bottom-color:transparent;}
 
 /* ====================================================================
    RESPONSIVE ADJUSTMENTS FOR DEVELOPMENT NOTICE
@@ -582,14 +586,16 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
 }
 .proverb-jump a{
   padding:2px 7px;
-  border:1px solid #e2e8f0;
+  border:1px solid #e0d2b4;
   border-radius:2px;
-  background:#fbfcfd;
-  color:#52606d;
+  background:#fbf7ef;
+  color:#5a4a38;
   font-size:.8rem;
   text-decoration:none;
+  transition:border-color .15s, background-color .15s;
 }
-.proverb-jump a:hover{ border-color:#2b95ff; color:#1f2933; }
+/* 11.12.2026: песочные кнопки, при наведении терракотовая рамка — как в меню и галерее */
+.proverb-jump a:hover{ border-color:#a64c34; background:#f3e9d6; color:#3b2a1a; }
 .proverb-band{ scroll-margin-top:1rem; }
 .proverb-count{
   margin-left:.5rem;
@@ -602,13 +608,13 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
 .proverb-up{
   margin-left:auto;
   padding:0 .4rem;
-  color:#b7c4d1;
+  color:#c8b48f;
   font-weight:400;
   font-size:1rem;
   line-height:1;
   text-decoration:none;
 }
-.proverb-up:hover{ color:#2b95ff; }
+.proverb-up:hover{ color:#a64c34; }
 .proverb-downloads{
   margin:1.2rem 0 1.8rem;
   padding:.6rem .9rem;
@@ -725,16 +731,17 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
   /* 18rem: две рецензии у одной книги встают в один ряд, а не столбиком */
   max-width:18rem;
   padding:.45rem .6rem .5rem;
-  border:1px solid #dde3ea;
+  border:1px solid #e6dcc8;
   border-left:3px solid #c8a96a;
   border-radius:3px;
-  background:#fbfcfd;
+  background:#fbf7ef;
   text-decoration:none;
   transition:border-color .15s, background .15s;
 }
-.right-content .review-badge{ border-bottom:1px solid #dde3ea; }
-.review-badge:hover{ background:#f4f8fc; border-color:#2b95ff; }
-.right-content .review-badge:hover{ border-bottom-color:#2b95ff; }
+.right-content .review-badge{ border-bottom:1px solid #e6dcc8; }
+/* 11.12.2026: при наведении — песочная подложка и терракотовая полоса слева, как у пункта меню */
+.review-badge:hover{ background:#f3e9d6; border-color:#d8c39a; border-left-color:#a64c34; }
+.right-content .review-badge:hover{ border-bottom-color:#d8c39a; }
 .review-badge .rb-src{
   display:block;
   color:#64748b;
