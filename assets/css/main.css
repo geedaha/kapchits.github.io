@@ -523,6 +523,10 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
 @media (max-width:700px){
   .bio-portrait{ float:none; margin:0 auto 1.4rem; max-width:340px; }
 }
+/* Первый заголовок после портрета не уходит под него: общее правило clear:both (для обложек
+   книг) оставляло слева от фото пустое поле во всю его высоту (замечание владельца 11.12.2026).
+   flow-root — чтобы линия под заголовком кончалась у фото, а не шла под ним. */
+.sec-content .bio-portrait + h2, .right-content .bio-portrait + h2{ clear:none; display:flow-root; margin-top:0; }
 
 /* ---- Режим предложения правок: вынесен в assets/css/corrections.css (06.09.2026),
         потому что тот же инструмент работает в витрине и хронологии --------- */
