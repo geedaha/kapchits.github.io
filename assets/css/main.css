@@ -105,18 +105,26 @@ body {
     height: 40px;
     line-height: 40px;
     text-align: center;
-    border: 1px solid #333;
+    border: 1px solid #9a7b58;
     border-radius: 50%;
     text-decoration: none;
-    color: #333;
+    color: #3b2a1a;
+    transition: background-color .15s;
   }
+  .lang-switch a:hover { background: #f7f1e5; }
 
+  /* 11.12.2026: активный язык — как текущий пункт меню: песочная подложка, терракотовая
+     рамка и пунктирный обод, как строчка на плетёной корзине. */
   .lang-switch a.active {
     width: 50px;
     height: 50px;
-    line-height: 50px;
+    line-height: 48px;
     font-weight: bold;
     font-size: 1.2rem;
+    background: #f3e9d6;
+    border: 2px solid #a64c34;
+    outline: 1.5px dashed #c8a96a;
+    outline-offset: 3px;
   }
 
   /* ====================================================================
@@ -185,7 +193,11 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
   transition:background-color .15s;}
 .lv2-link{font-size:14px;color:#4a4238;}
 .lv1-link:hover,.lv2-link:hover{background:#f7f1e5;}
-.lv1-link.active,.lv2-link.active{background:#f3e9d6;border-left-color:#a64c34;font-weight:600;color:#3b2a1a;}
+.lv1-link,.lv2-link{position:relative;}
+.lv1-link.active,.lv2-link.active{background:#f3e9d6;font-weight:600;color:#3b2a1a;}
+/* Узор у текущего пункта — цепочка ромбов, как на сомалийских циновках (те же цвета, что у кромки страницы). */
+.lv1-link.active::before,.lv2-link.active::before{content:"";position:absolute;left:-3px;top:0;bottom:0;width:6px;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='8'><rect width='6' height='8' fill='%23e6d3a6'/><path d='M3 .5L5.6 4L3 7.5L.4 4Z' fill='%23a64c34'/><circle cx='3' cy='4' r='.8' fill='%2362442c'/></svg>") center/6px 8px; background-repeat:no-repeat space;}
 .nav-ico{flex:none;width:16px;height:16px;margin-top:1px;fill:none;stroke:#9a7b58;stroke-width:1.6;
   stroke-linecap:round;stroke-linejoin:round;}
 .lv2-link .nav-ico{margin-top:0;}
@@ -439,7 +451,10 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
   }
 
   .section-wrap .sec-nav .lv1-link,
-  .section-wrap .sec-nav .lv2-link{ margin:2px 0; padding:4px 8px; border-left:0; border-radius:5px; }
+  .section-wrap .sec-nav .lv2-link{ margin:2px 0; padding:4px 8px 6px; border-left:0; border-radius:5px; overflow:hidden; }
+  .section-wrap .sec-nav .lv1-link.active::before,
+  .section-wrap .sec-nav .lv2-link.active::before{ left:0; right:0; top:auto; bottom:0; width:auto; height:4px;
+    background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='6'><rect width='8' height='6' fill='%23e6d3a6'/><path d='M.5 3L4 .4L7.5 3L4 5.6Z' fill='%23a64c34'/><circle cx='4' cy='3' r='.8' fill='%2362442c'/></svg>") center/5.3px 4px; background-repeat:space no-repeat; }
 
   /* в горизонтальном режиме отступы дерева только мешают */
   .sec-nav.lv2 .indent-1,
