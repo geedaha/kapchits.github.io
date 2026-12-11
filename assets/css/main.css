@@ -177,10 +177,19 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
    NAVIGATION (иконки и дерево)
    ==================================================================== */
 
-.sec-nav{border-right:1px solid #999;padding-right:15px;}
-.lv1-link,.lv2-link{display:block;margin:6px 0;text-decoration:none;color:#222;}
-.lv2-link{font-size:14px;}
-.lv1-link.active,.lv2-link.active{font-weight:700;}
+/* 11.12.2026: тонкие значки в цвет песка (partials/nav-icon.html) вместо эмодзи папок,
+   текущий пункт — песочная подложка с полоской цвета циновки; разделитель колонок тёплый. */
+.sec-nav{border-right:1px solid #e6dcc8;padding-right:12px;}
+.lv1-link,.lv2-link{display:flex;align-items:flex-start;gap:8px;margin:2px 0;padding:5px 8px 5px 7px;
+  border-left:3px solid transparent;border-radius:0 5px 5px 0;text-decoration:none;color:#2d2a26;line-height:1.3;
+  transition:background-color .15s;}
+.lv2-link{font-size:14px;color:#4a4238;}
+.lv1-link:hover,.lv2-link:hover{background:#f7f1e5;}
+.lv1-link.active,.lv2-link.active{background:#f3e9d6;border-left-color:#a64c34;font-weight:600;color:#3b2a1a;}
+.nav-ico{flex:none;width:16px;height:16px;margin-top:1px;fill:none;stroke:#9a7b58;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;}
+.lv2-link .nav-ico{margin-top:0;}
+.lv1-link.active .nav-ico,.lv2-link.active .nav-ico{stroke:#a64c34;}
 .arrow{margin-left:4px;font-size:1.1em;vertical-align:middle;}
 
 /* ► отступы ветки Publications */
@@ -211,7 +220,7 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
 
 /* Есть подменю → три колонки: lv1 | lv2 | контент */
 .section-wrap:has(.sec-nav.lv2){
-  grid-template-columns:140px 170px minmax(0,1fr);
+  grid-template-columns:140px 190px minmax(0,1fr);
 }
 
 /* Явный класс из шаблонов (подстраховка для браузеров без :has()) */
@@ -402,7 +411,7 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
 /* Ноутбуки: подменю ужимаем, контенту отдаём место */
 @media (max-width:1080px){
   .section-wrap{ grid-template-columns:130px minmax(0,1fr); gap:16px; }
-  .section-wrap:has(.sec-nav.lv2){ grid-template-columns:130px 160px minmax(0,1fr); }
+  .section-wrap:has(.sec-nav.lv2){ grid-template-columns:130px 180px minmax(0,1fr); }
   .section-wrap.no-submenu{ grid-template-columns:130px minmax(0,1fr); }
 }
 
@@ -426,11 +435,11 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
     width:auto!important;
     display:flex;
     flex-wrap:wrap;
-    gap:4px 16px;
+    gap:4px 6px;
   }
 
   .section-wrap .sec-nav .lv1-link,
-  .section-wrap .sec-nav .lv2-link{ margin:2px 0; }
+  .section-wrap .sec-nav .lv2-link{ margin:2px 0; padding:4px 8px; border-left:0; border-radius:5px; }
 
   /* в горизонтальном режиме отступы дерева только мешают */
   .sec-nav.lv2 .indent-1,
