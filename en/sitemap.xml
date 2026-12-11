@@ -195,24 +195,6 @@
                 href="https://www.kapchits.online/so/publications/articles/projects/"
                 />
   </url><url>
-    <loc>https://www.kapchits.online/en/categories/</loc>
-    <lastmod>2026-08-11T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/categories/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/categories/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="so-so"
-                href="https://www.kapchits.online/so/categories/"
-                />
-  </url><url>
     <loc>https://www.kapchits.online/en/contact/</loc>
     <lastmod>2026-08-11T00:00:00+00:00</lastmod>
     <xhtml:link
@@ -319,24 +301,6 @@
                 rel="alternate"
                 hreflang="so-so"
                 href="https://www.kapchits.online/so/publications/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/categories/reviews/</loc>
-    <lastmod>2026-08-11T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/categories/reviews/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/categories/reviews/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="so-so"
-                href="https://www.kapchits.online/so/categories/reviews/"
                 />
   </url><url>
     <loc>https://www.kapchits.online/en/sitemap/</loc>
@@ -519,123 +483,8 @@
                 href="https://www.kapchits.online/so/publications/reviews/baraag-2020/"
                 />
   </url><url>
-    <loc>https://www.kapchits.online/en/tags/afgooye/</loc>
-    <lastmod>2019-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/categories/articles/</loc>
-    <lastmod>2019-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/categories/articles/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/categories/articles/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/asylum/</loc>
-    <lastmod>2019-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/dialectology/</loc>
-    <lastmod>2019-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/gedo/</loc>
-    <lastmod>2019-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/lamberti/</loc>
-    <lastmod>2019-01-01T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://www.kapchits.online/en/publications/articles/lamberti-maps-of-dialects/</loc>
     <lastmod>2019-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/language-analysis/</loc>
-    <lastmod>2019-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/sociolinguistics/</loc>
-    <lastmod>2019-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/somali-dialects/</loc>
-    <lastmod>2019-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/</loc>
-    <lastmod>2019-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="so-so"
-                href="https://www.kapchits.online/so/tags/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/european-proverbs/</loc>
-    <lastmod>2018-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/language-teaching/</loc>
-    <lastmod>2018-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/logico-semiotic-classification/</loc>
-    <lastmod>2018-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/matti-kuusi/</loc>
-    <lastmod>2018-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/paremiological-types/</loc>
-    <lastmod>2018-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/categories/paremiology/</loc>
-    <lastmod>2018-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/paremiology/</loc>
-    <lastmod>2018-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/permyakov/</loc>
-    <lastmod>2018-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/permyakov/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="so-so"
-                href="https://www.kapchits.online/so/tags/permyakov/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/somali-proverbs/</loc>
-    <lastmod>2018-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/somali-proverbs/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/somali-proverbs/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/tiroley/</loc>
-    <lastmod>2018-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/tiroley/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="so-so"
-                href="https://www.kapchits.online/so/tags/tiroley/"
-                />
   </url><url>
     <loc>https://www.kapchits.online/en/publications/reviews/khaliil-2017/</loc>
     <lastmod>2017-08-06T00:00:00+00:00</lastmod>
@@ -691,38 +540,7 @@
                 href="https://www.kapchits.online/so/publications/reviews/baraag-2016-hubsiino/"
                 />
   </url><url>
-    <loc>https://www.kapchits.online/en/tags/aliqeyr-mohamed-nur/</loc>
-    <lastmod>2014-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/diaspora/</loc>
-    <lastmod>2014-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/diaspora/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/diaspora/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/introduction/</loc>
-    <lastmod>2014-01-01T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://www.kapchits.online/en/publications/articles/introduction-well-being-after-suffering/</loc>
-    <lastmod>2014-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/poetry/</loc>
-    <lastmod>2014-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/prose/</loc>
-    <lastmod>2014-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/somali-literature/</loc>
-    <lastmod>2014-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/utopia/</loc>
     <lastmod>2014-01-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kapchits.online/en/publications/reviews/aliqeyr-2012/</loc>
@@ -741,51 +559,6 @@
                 rel="alternate"
                 hreflang="so-so"
                 href="https://www.kapchits.online/so/publications/reviews/aliqeyr-2012/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/book-fair/</loc>
-    <lastmod>2012-07-16T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/categories/cultural-events/</loc>
-    <lastmod>2012-07-16T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/categories/cultural-events/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/categories/cultural-events/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/guardian/</loc>
-    <lastmod>2012-07-16T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/guardian/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/guardian/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/hargeisa/</loc>
-    <lastmod>2012-07-16T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/categories/international-press/</loc>
-    <lastmod>2012-07-16T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/categories/international-press/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/categories/international-press/"
                 />
   </url><url>
     <loc>https://www.kapchits.online/en/publications/articles/guardian-hargeisa-book-fair/</loc>
@@ -814,125 +587,7 @@
                 href="https://www.kapchits.online/ru/publications/articles/horn-africa-interview/"
                 />
   </url><url>
-    <loc>https://www.kapchits.online/en/tags/hargeisa-book-fair/</loc>
-    <lastmod>2012-07-15T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/hargeisa-book-fair/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/hargeisa-book-fair/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/horn-newspaper/</loc>
-    <lastmod>2012-07-15T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/horn-newspaper/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/horn-newspaper/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/categories/interviews/</loc>
-    <lastmod>2012-07-15T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/categories/interviews/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/categories/interviews/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/proverbs/</loc>
-    <lastmod>2012-07-15T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/proverbs/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/proverbs/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/somaliland/</loc>
-    <lastmod>2012-07-15T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/somaliland/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/somaliland/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/somalilandsun/</loc>
-    <lastmod>2012-07-15T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/somalilandsun/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/somalilandsun/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/afrikan-sarvi/</loc>
-    <lastmod>2012-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/andrzejewski/</loc>
-    <lastmod>2012-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/drought/</loc>
-    <lastmod>2012-01-01T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://www.kapchits.online/en/publications/articles/drought-in-somali-folklore/</loc>
-    <lastmod>2012-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/categories/essays/</loc>
-    <lastmod>2012-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/categories/essays/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/categories/essays/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/finland/</loc>
-    <lastmod>2012-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/folklore/</loc>
-    <lastmod>2012-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/folktales/</loc>
-    <lastmod>2012-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/muuse-galaal/</loc>
-    <lastmod>2012-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/soothsayer-tested/</loc>
-    <lastmod>2012-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/wiil-waal/</loc>
     <lastmod>2012-01-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kapchits.online/en/publications/reviews/alto-2011/</loc>
@@ -953,192 +608,11 @@
                 href="https://www.kapchits.online/so/publications/reviews/alto-2011/"
                 />
   </url><url>
-    <loc>https://www.kapchits.online/en/tags/goosh/</loc>
-    <lastmod>2009-04-12T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/interview/</loc>
-    <lastmod>2009-04-12T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/interview/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/interview/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/sheila-andrzejewski/</loc>
-    <lastmod>2009-04-12T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/soas/</loc>
-    <lastmod>2009-04-12T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/somali-poetry/</loc>
-    <lastmod>2009-04-12T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/somali-poetry/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/somali-poetry/"
-                />
-  </url><url>
     <loc>https://www.kapchits.online/en/publications/articles/traveller-to-legendary-lands/</loc>
     <lastmod>2009-04-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://www.kapchits.online/en/tags/wardheernews/</loc>
-    <lastmod>2009-04-12T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/wardheernews/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/wardheernews/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="so-so"
-                href="https://www.kapchits.online/so/tags/wardheernews/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/zholkovsky/</loc>
-    <lastmod>2009-04-12T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/zholkovsky/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/zholkovsky/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/bosasso/</loc>
-    <lastmod>2009-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/eyl/</loc>
-    <lastmod>2009-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/eyl/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/eyl/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/mogadishu/</loc>
-    <lastmod>2009-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/mogadishu/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/mogadishu/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/piracy/</loc>
-    <lastmod>2009-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/piracy/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/piracy/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/puntland/</loc>
-    <lastmod>2009-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/puntland/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/puntland/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/somalia/</loc>
-    <lastmod>2009-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/somalia/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/somalia/"
-                />
-  </url><url>
     <loc>https://www.kapchits.online/en/publications/articles/country-of-poets-and-pirates/</loc>
     <lastmod>2009-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/travel-notes/</loc>
-    <lastmod>2009-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/travel-notes/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/travel-notes/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/voice-of-russia/</loc>
-    <lastmod>2009-01-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/voice-of-russia/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/voice-of-russia/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/categories/anthropology/</loc>
-    <lastmod>2008-06-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/comparative-linguistics/</loc>
-    <lastmod>2008-06-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/categories/cushitic-studies/</loc>
-    <lastmod>2008-06-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/kinship-terms/</loc>
-    <lastmod>2008-06-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/categories/linguistics/</loc>
-    <lastmod>2008-06-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/oromo/</loc>
-    <lastmod>2008-06-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/somali/</loc>
-    <lastmod>2008-06-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kapchits.online/en/publications/reviews/banti-2008/</loc>
     <lastmod>2008-01-01T00:00:00+00:00</lastmod>
@@ -1158,38 +632,10 @@
                 href="https://www.kapchits.online/so/publications/reviews/banti-2008/"
                 />
   </url><url>
-    <loc>https://www.kapchits.online/en/tags/buranbur-conference/</loc>
-    <lastmod>2007-03-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/gender/</loc>
-    <lastmod>2007-03-03T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://www.kapchits.online/en/publications/articles/men-and-women-in-somali-folklore/</loc>
     <lastmod>2007-03-03T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kapchits.online/en/publications/articles/peculiarities-of-somali/</loc>
-    <lastmod>2007-03-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/san-diego/</loc>
-    <lastmod>2007-03-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/somali-grammar/</loc>
-    <lastmod>2007-03-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/somali-language/</loc>
-    <lastmod>2007-03-03T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/tags/somali-language/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/tags/somali-language/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/women/</loc>
     <lastmod>2007-03-03T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kapchits.online/en/publications/articles/wardheer-interview/</loc>
@@ -1223,36 +669,6 @@
                 href="https://www.kapchits.online/so/publications/reviews/barwaaqo-2006/"
                 />
   </url><url>
-    <loc>https://www.kapchits.online/en/tags/attributive-verbs/</loc>
-    <lastmod>2004-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/dialects/</loc>
-    <lastmod>2004-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/focus-particles/</loc>
-    <lastmod>2004-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/paremiological-minimum/</loc>
-    <lastmod>2004-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/past-independent-tense/</loc>
-    <lastmod>2004-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/sentence-particles/</loc>
-    <lastmod>2004-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/variation/</loc>
-    <lastmod>2004-01-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/aarhus/</loc>
-    <lastmod>2003-04-10T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/berlin/</loc>
-    <lastmod>2003-04-10T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/field-experiment/</loc>
-    <lastmod>2003-04-10T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://www.kapchits.online/en/publications/reviews/deeq-2002/</loc>
     <lastmod>2002-09-12T00:00:00+00:00</lastmod>
     <xhtml:link
@@ -1270,25 +686,6 @@
                 hreflang="so-so"
                 href="https://www.kapchits.online/so/publications/reviews/deeq-2002/"
                 />
-  </url><url>
-    <loc>https://www.kapchits.online/en/categories/conferences/</loc>
-    <lastmod>2001-12-01T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/categories/conferences/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/categories/conferences/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/congress/</loc>
-    <lastmod>2001-12-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://www.kapchits.online/en/tags/somali-studies/</loc>
-    <lastmod>2001-12-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kapchits.online/en/publications/reviews/andrzejewski-1986/</loc>
     <lastmod>1986-01-01T00:00:00+00:00</lastmod>
