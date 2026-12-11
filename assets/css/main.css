@@ -497,11 +497,12 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
   max-width:none;
 }
 .photo-gallery .photo-item{ margin:0; }
+/* 11.12.2026: рамки песочные, при наведении терракотовые — в цветах меню и кромки страницы. */
 .photo-gallery .photo-item a{
-  display:block; border:1px solid #d9e0e7; background:#fff; padding:4px;
-  line-height:0; border-radius:2px;
+  display:block; border:1px solid #e0d2b4; background:#fbf7ef; padding:4px;
+  line-height:0; border-radius:3px; transition:border-color .15s, box-shadow .15s;
 }
-.photo-gallery .photo-item a:hover{ border-color:#2b95ff; }
+.photo-gallery .photo-item a:hover{ border-color:#a64c34; box-shadow:0 2px 10px rgba(120,80,40,.15); }
 .photo-gallery .photo-item img{
   display:block; width:100%; height:auto;
 }
@@ -516,7 +517,7 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
   grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
   margin-top:2.2rem;
   padding-top:1.6rem;
-  border-top:1px solid #e6ebf0;
+  border-top:1px solid #e6dcc8;
 }
 
 @media (max-width:600px){
@@ -648,7 +649,7 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
 }
 .scan-pair img{
   display:block; width:100%; height:auto;
-  border:1px solid #d9e0e7; padding:4px; background:#fff; border-radius:2px;
+  border:1px solid #e0d2b4; padding:4px; background:#fbf7ef; border-radius:3px;
 }
 .scan-pair a{ display:block; border:none; line-height:0; }
 .scan-pair a:hover img{ border-color:#2b95ff; }
@@ -663,7 +664,7 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
 }
 .photo-lead img{
   display:block; width:100%; height:auto;
-  border:1px solid #d9e0e7; padding:4px; background:#fff; border-radius:2px;
+  border:1px solid #e0d2b4; padding:4px; background:#fbf7ef; border-radius:3px;
 }
 .photo-lead figcaption{
   margin-top:.5rem; color:#7b8794; font-size:.86rem; line-height:1.45;
@@ -798,3 +799,47 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
 }
 .v-btn:hover{background:#edf2f7;color:#1a365d;}
 .v-btn-out{color:#52606d;}
+
+
+/* ====================================================================
+   Просмотр картинок (assets/js/lightbox.js, 11.12.2026): тёмный тёплый фон,
+   снимок по центру, подпись и счётчик снизу, стрелки по бокам, крестик вверху.
+   ==================================================================== */
+a.lb-link{ cursor:zoom-in; }
+html.lb-lock, html.lb-lock body{ overflow:hidden; }
+.lb{ position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column;
+  background:#1b150f; opacity:0; transition:opacity .2s ease; -webkit-tap-highlight-color:transparent; }
+.lb[hidden]{ display:none; }
+.lb.lb-on{ opacity:1; }
+/* кромка с узором циновки, как у страницы */
+.lb::before{ content:""; position:absolute; top:0; left:0; right:0; height:6px; opacity:.55;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='10'><rect width='16' height='10' fill='%23e6d3a6'/><path d='M0 1.5H16M0 8.5H16' stroke='%2362442c' stroke-width='.9'/><path d='M0 2.9H16M0 7.1H16' stroke='%23a64c34' stroke-width='.6'/><path d='M0 6.2L4 3.8L8 6.2L12 3.8L16 6.2' fill='none' stroke='%23a64c34' stroke-width='.9'/><path d='M4 3.6L5 5L4 6.4L3 5ZM12 3.6L13 5L12 6.4L11 5Z' fill='%2362442c'/></svg>") repeat-x center/10px 6px; }
+.lb-stage{ flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:52px 76px 10px; }
+.lb-img{ display:block; max-width:none; border-radius:2px; background:#2a221a;
+  box-shadow:0 12px 48px rgba(0,0,0,.55); opacity:0; transform:scale(.985);
+  transition:opacity .25s ease, transform .25s ease, filter .3s ease; cursor:pointer; user-select:none; }
+.lb-img.lb-in{ opacity:1; transform:none; }
+.lb.lb-loading .lb-img{ filter:blur(5px) saturate(.85); }
+.lb-foot{ flex:none; display:flex; align-items:baseline; justify-content:center; gap:18px;
+  padding:6px 76px 18px; color:#e9dcc4; font-size:.95rem; line-height:1.45; text-align:center; }
+.lb-cap{ max-width:60ch; }
+.lb-count{ flex:none; color:#b59b77; font-size:.85rem; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
+.lb-btn{ position:absolute; display:flex; align-items:center; justify-content:center; width:48px; height:48px;
+  padding:0; border:1px solid rgba(230,211,166,.35); border-radius:50%; background:rgba(27,21,15,.45);
+  color:#efe3cc; cursor:pointer; transition:background-color .15s, border-color .15s; }
+.lb-btn svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.lb-btn:hover{ background:rgba(166,76,52,.55); border-color:#e6d3a6; }
+.lb-btn:focus-visible{ outline:2px solid #e6d3a6; outline-offset:2px; }
+.lb-btn[hidden]{ display:none; }
+.lb-prev{ left:14px; top:50%; transform:translateY(-50%); }
+.lb-next{ right:14px; top:50%; transform:translateY(-50%); }
+.lb-close{ top:14px; right:14px; width:42px; height:42px; }
+@media (max-width:700px){
+  .lb-stage{ padding:58px 8px 6px; }
+  .lb-foot{ padding:4px 14px 14px; flex-direction:column; align-items:center; gap:4px; font-size:.9rem; }
+  /* на телефоне стрелки внизу по краям, чтобы не закрывать снимок; листать удобнее свайпом */
+  .lb-prev, .lb-next{ top:auto; bottom:10px; transform:none; width:42px; height:42px; }
+  .lb-prev{ left:10px; } .lb-next{ right:10px; }
+  .lb-foot{ padding-left:60px; padding-right:60px; }
+}
+@media (prefers-reduced-motion:reduce){ .lb, .lb-img{ transition:none; } }
