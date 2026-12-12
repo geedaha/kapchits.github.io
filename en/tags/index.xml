@@ -10,30 +10,9 @@
 		
 		
 		
-			<lastBuildDate>Tue, 04 Apr 2023 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Tue, 01 Jan 2019 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://www.kapchits.online/en/tags/index.xml" rel="self" type="application/rss+xml" />
-			<item>
-				<title>Barwaaqo</title>
-				<link>https://www.kapchits.online/en/tags/barwaaqo/</link>
-				<pubDate>Tue, 04 Apr 2023 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/barwaaqo/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Obituary</title>
-				<link>https://www.kapchits.online/en/tags/obituary/</link>
-				<pubDate>Tue, 04 Apr 2023 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/obituary/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Wardheernews</title>
-				<link>https://www.kapchits.online/en/tags/wardheernews/</link>
-				<pubDate>Tue, 04 Apr 2023 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/wardheernews/</guid>
-				<description></description>
-			</item>
 			<item>
 				<title>Afgooye</title>
 				<link>https://www.kapchits.online/en/tags/afgooye/</link>
@@ -322,20 +301,6 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Folk-Tale</title>
-				<link>https://www.kapchits.online/en/tags/folk-tale/</link>
-				<pubDate>Mon, 16 Nov 2009 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/folk-tale/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Shanley</title>
-				<link>https://www.kapchits.online/en/tags/shanley/</link>
-				<pubDate>Mon, 16 Nov 2009 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/shanley/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Goosh</title>
 				<link>https://www.kapchits.online/en/tags/goosh/</link>
 				<pubDate>Sun, 12 Apr 2009 00:00:00 +0000</pubDate>
@@ -368,6 +333,13 @@
 				<link>https://www.kapchits.online/en/tags/somali-poetry/</link>
 				<pubDate>Sun, 12 Apr 2009 00:00:00 +0000</pubDate>
 				<guid>https://www.kapchits.online/en/tags/somali-poetry/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Wardheernews</title>
+				<link>https://www.kapchits.online/en/tags/wardheernews/</link>
+				<pubDate>Sun, 12 Apr 2009 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/wardheernews/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -462,20 +434,6 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Buraanbur</title>
-				<link>https://www.kapchits.online/en/tags/buraanbur/</link>
-				<pubDate>Sun, 29 Jul 2007 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/buraanbur/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>San-Diego</title>
-				<link>https://www.kapchits.online/en/tags/san-diego/</link>
-				<pubDate>Sun, 29 Jul 2007 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/san-diego/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Buranbur-Conference</title>
 				<link>https://www.kapchits.online/en/tags/buranbur-conference/</link>
 				<pubDate>Sat, 03 Mar 2007 00:00:00 +0000</pubDate>
@@ -487,6 +445,13 @@
 				<link>https://www.kapchits.online/en/tags/gender/</link>
 				<pubDate>Sat, 03 Mar 2007 00:00:00 +0000</pubDate>
 				<guid>https://www.kapchits.online/en/tags/gender/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>San-Diego</title>
+				<link>https://www.kapchits.online/en/tags/san-diego/</link>
+				<pubDate>Sat, 03 Mar 2007 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/san-diego/</guid>
 				<description></description>
 			</item>
 			<item>

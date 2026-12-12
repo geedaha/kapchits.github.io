@@ -10,30 +10,9 @@
 		
 		
 		
-			<lastBuildDate>Tue, 04 Apr 2023 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Mon, 16 Jul 2012 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://www.kapchits.online/ru/tags/index.xml" rel="self" type="application/rss+xml" />
-			<item>
-				<title>Wardheernews</title>
-				<link>https://www.kapchits.online/ru/tags/wardheernews/</link>
-				<pubDate>Tue, 04 Apr 2023 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/ru/tags/wardheernews/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Барвако</title>
-				<link>https://www.kapchits.online/ru/tags/%D0%B1%D0%B0%D1%80%D0%B2%D0%B0%D0%BA%D0%BE/</link>
-				<pubDate>Tue, 04 Apr 2023 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/ru/tags/%D0%B1%D0%B0%D1%80%D0%B2%D0%B0%D0%BA%D0%BE/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Некролог</title>
-				<link>https://www.kapchits.online/ru/tags/%D0%BD%D0%B5%D0%BA%D1%80%D0%BE%D0%BB%D0%BE%D0%B3/</link>
-				<pubDate>Tue, 04 Apr 2023 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/ru/tags/%D0%BD%D0%B5%D0%BA%D1%80%D0%BE%D0%BB%D0%BE%D0%B3/</guid>
-				<description></description>
-			</item>
 			<item>
 				<title>Guardian</title>
 				<link>https://www.kapchits.online/ru/tags/guardian/</link>
@@ -88,20 +67,6 @@
 				<link>https://www.kapchits.online/ru/tags/somalilandsun/</link>
 				<pubDate>Sun, 15 Jul 2012 00:00:00 +0000</pubDate>
 				<guid>https://www.kapchits.online/ru/tags/somalilandsun/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Shanley</title>
-				<link>https://www.kapchits.online/ru/tags/shanley/</link>
-				<pubDate>Mon, 16 Nov 2009 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/ru/tags/shanley/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Сказка</title>
-				<link>https://www.kapchits.online/ru/tags/%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0/</link>
-				<pubDate>Mon, 16 Nov 2009 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/ru/tags/%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -252,27 +217,6 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Бураанбур</title>
-				<link>https://www.kapchits.online/ru/tags/%D0%B1%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B1%D1%83%D1%80/</link>
-				<pubDate>Sun, 29 Jul 2007 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/ru/tags/%D0%B1%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B1%D1%83%D1%80/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Пословицы</title>
-				<link>https://www.kapchits.online/ru/tags/%D0%BF%D0%BE%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%86%D1%8B/</link>
-				<pubDate>Sun, 29 Jul 2007 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/ru/tags/%D0%BF%D0%BE%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%86%D1%8B/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Сан-Диего</title>
-				<link>https://www.kapchits.online/ru/tags/%D1%81%D0%B0%D0%BD-%D0%B4%D0%B8%D0%B5%D0%B3%D0%BE/</link>
-				<pubDate>Sun, 29 Jul 2007 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/ru/tags/%D1%81%D0%B0%D0%BD-%D0%B4%D0%B8%D0%B5%D0%B3%D0%BE/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Diaspora</title>
 				<link>https://www.kapchits.online/ru/tags/diaspora/</link>
 				<pubDate>Wed, 25 Jan 2006 00:00:00 +0000</pubDate>
@@ -284,6 +228,13 @@
 				<link>https://www.kapchits.online/ru/tags/interview/</link>
 				<pubDate>Wed, 25 Jan 2006 00:00:00 +0000</pubDate>
 				<guid>https://www.kapchits.online/ru/tags/interview/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Wardheernews</title>
+				<link>https://www.kapchits.online/ru/tags/wardheernews/</link>
+				<pubDate>Wed, 25 Jan 2006 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/ru/tags/wardheernews/</guid>
 				<description></description>
 			</item>
 			<item>
