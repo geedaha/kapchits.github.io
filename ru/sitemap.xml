@@ -503,7 +503,7 @@
                 />
   </url><url>
     <loc>https://www.kapchits.online/ru/publications/reviews/alto-2011/</loc>
-    <lastmod>2011-11-01T00:00:00+00:00</lastmod>
+    <lastmod>2011-11-11T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-us"
@@ -518,6 +518,24 @@
                 rel="alternate"
                 hreflang="so-so"
                 href="https://www.kapchits.online/so/publications/reviews/alto-2011/"
+                />
+  </url><url>
+    <loc>https://www.kapchits.online/ru/publications/reviews/shiine-2010/</loc>
+    <lastmod>2010-03-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://www.kapchits.online/en/publications/reviews/shiine-2010/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru-ru"
+                href="https://www.kapchits.online/ru/publications/reviews/shiine-2010/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="so-so"
+                href="https://www.kapchits.online/so/publications/reviews/shiine-2010/"
                 />
   </url><url>
     <loc>https://www.kapchits.online/ru/publications/articles/intervyu-zholkovskogo/</loc>

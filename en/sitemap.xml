@@ -524,7 +524,7 @@
     <lastmod>2012-01-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kapchits.online/en/publications/reviews/alto-2011/</loc>
-    <lastmod>2011-11-01T00:00:00+00:00</lastmod>
+    <lastmod>2011-11-11T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-us"
@@ -540,6 +540,27 @@
                 hreflang="so-so"
                 href="https://www.kapchits.online/so/publications/reviews/alto-2011/"
                 />
+  </url><url>
+    <loc>https://www.kapchits.online/en/publications/reviews/shiine-2010/</loc>
+    <lastmod>2010-03-30T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en-us"
+                href="https://www.kapchits.online/en/publications/reviews/shiine-2010/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ru-ru"
+                href="https://www.kapchits.online/ru/publications/reviews/shiine-2010/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="so-so"
+                href="https://www.kapchits.online/so/publications/reviews/shiine-2010/"
+                />
+  </url><url>
+    <loc>https://www.kapchits.online/en/publications/articles/reports-on-somalia-meetings/</loc>
+    <lastmod>2010-02-09T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://www.kapchits.online/en/publications/articles/traveller-to-legendary-lands/</loc>
     <lastmod>2009-04-12T00:00:00+00:00</lastmod>
