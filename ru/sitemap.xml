@@ -123,29 +123,6 @@
                 hreflang="ru-ru"
                 href="https://www.kapchits.online/ru/publications/articles/scholars/"
                 />
-    <xhtml:link
-                rel="alternate"
-                hreflang="so-so"
-                href="https://www.kapchits.online/so/publications/articles/scholars/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/ru/publications/articles/conferences/</loc>
-    <lastmod>2026-08-11T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/publications/articles/conferences/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/publications/articles/conferences/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="so-so"
-                href="https://www.kapchits.online/so/publications/articles/conferences/"
-                />
   </url><url>
     <loc>https://www.kapchits.online/ru/media/</loc>
     <lastmod>2026-08-11T00:00:00+00:00</lastmod>
@@ -163,24 +140,6 @@
                 rel="alternate"
                 hreflang="so-so"
                 href="https://www.kapchits.online/so/media/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/ru/publications/articles/projects/</loc>
-    <lastmod>2026-08-11T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/publications/articles/projects/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/publications/articles/projects/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="so-so"
-                href="https://www.kapchits.online/so/publications/articles/projects/"
                 />
   </url><url>
     <loc>https://www.kapchits.online/ru/biography/</loc>
@@ -289,24 +248,6 @@
                 rel="alternate"
                 hreflang="so-so"
                 href="https://www.kapchits.online/so/publications/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/ru/publications/articles/kinship-terms/</loc>
-    <lastmod>2026-08-11T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/publications/articles/kinship-terms/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/publications/articles/kinship-terms/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="so-so"
-                href="https://www.kapchits.online/so/publications/articles/kinship-terms/"
                 />
   </url><url>
     <loc>https://www.kapchits.online/ru/legal/</loc>
@@ -561,32 +502,6 @@
                 href="https://www.kapchits.online/so/publications/reviews/aliqeyr-2012/"
                 />
   </url><url>
-    <loc>https://www.kapchits.online/ru/publications/articles/guardian-hargeisa-book-fair/</loc>
-    <lastmod>2012-07-16T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/publications/articles/guardian-hargeisa-book-fair/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/publications/articles/guardian-hargeisa-book-fair/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/ru/publications/articles/horn-africa-interview/</loc>
-    <lastmod>2012-07-15T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/publications/articles/horn-africa-interview/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/publications/articles/horn-africa-interview/"
-                />
-  </url><url>
     <loc>https://www.kapchits.online/ru/publications/reviews/alto-2011/</loc>
     <lastmod>2011-11-01T00:00:00+00:00</lastmod>
     <xhtml:link
@@ -639,19 +554,6 @@
                 rel="alternate"
                 hreflang="so-so"
                 href="https://www.kapchits.online/so/publications/reviews/banti-2008/"
-                />
-  </url><url>
-    <loc>https://www.kapchits.online/ru/publications/articles/wardheer-interview/</loc>
-    <lastmod>2006-01-25T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en-us"
-                href="https://www.kapchits.online/en/publications/articles/wardheer-interview/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ru-ru"
-                href="https://www.kapchits.online/ru/publications/articles/wardheer-interview/"
                 />
   </url><url>
     <loc>https://www.kapchits.online/ru/publications/reviews/barwaaqo-2006/</loc>

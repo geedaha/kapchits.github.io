@@ -182,27 +182,6 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Book-Fair</title>
-				<link>https://www.kapchits.online/en/tags/book-fair/</link>
-				<pubDate>Mon, 16 Jul 2012 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/book-fair/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Guardian</title>
-				<link>https://www.kapchits.online/en/tags/guardian/</link>
-				<pubDate>Mon, 16 Jul 2012 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/guardian/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Hargeisa</title>
-				<link>https://www.kapchits.online/en/tags/hargeisa/</link>
-				<pubDate>Mon, 16 Jul 2012 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/hargeisa/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Hargeisa-Book-Fair</title>
 				<link>https://www.kapchits.online/en/tags/hargeisa-book-fair/</link>
 				<pubDate>Sun, 15 Jul 2012 00:00:00 +0000</pubDate>
@@ -406,34 +385,6 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Comparative-Linguistics</title>
-				<link>https://www.kapchits.online/en/tags/comparative-linguistics/</link>
-				<pubDate>Sun, 01 Jun 2008 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/comparative-linguistics/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Kinship-Terms</title>
-				<link>https://www.kapchits.online/en/tags/kinship-terms/</link>
-				<pubDate>Sun, 01 Jun 2008 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/kinship-terms/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Oromo</title>
-				<link>https://www.kapchits.online/en/tags/oromo/</link>
-				<pubDate>Sun, 01 Jun 2008 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/oromo/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Somali</title>
-				<link>https://www.kapchits.online/en/tags/somali/</link>
-				<pubDate>Sun, 01 Jun 2008 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/somali/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Buranbur-Conference</title>
 				<link>https://www.kapchits.online/en/tags/buranbur-conference/</link>
 				<pubDate>Sat, 03 Mar 2007 00:00:00 +0000</pubDate>
@@ -550,6 +501,13 @@
 				<link>https://www.kapchits.online/en/tags/congress/</link>
 				<pubDate>Sat, 01 Dec 2001 00:00:00 +0000</pubDate>
 				<guid>https://www.kapchits.online/en/tags/congress/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Hargeisa</title>
+				<link>https://www.kapchits.online/en/tags/hargeisa/</link>
+				<pubDate>Sat, 01 Dec 2001 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/hargeisa/</guid>
 				<description></description>
 			</item>
 			<item>
