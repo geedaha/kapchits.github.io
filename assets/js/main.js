@@ -33,7 +33,7 @@
   putPlain("proverb-note-ru", p.note_ru);
 })();
 
-/* Сказка вместо пословицы: примерно при каждом четвёртом открытии главной.
+/* Сказка вместо пословицы: примерно при каждом седьмом открытии главной.
  * Показывается только начало, как анекдот без концовки: конец — по ссылке.
  * Данные (константа TALES) Hugo собирает со страницы сказок этого же языка. */
 (function () {
@@ -42,7 +42,7 @@
   if (!box || !prov) return;
   // ?tale=t17 показывает нужную сказку: для проверки и для ссылок
   var want = (location.search.match(/[?&]tale=(t\d+)/) || [])[1];
-  if (!want && Math.random() >= 0.25) return;
+  if (!want && Math.random() >= 1 / 7) return;
   var t = TALES.filter(function (x) { return x.id === want; })[0] ||
           TALES[Math.floor(Math.random() * TALES.length)];
 
