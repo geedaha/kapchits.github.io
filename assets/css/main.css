@@ -940,3 +940,6 @@ html.lb-lock, html.lb-lock body{ overflow:hidden; }
 #tale-text{ text-align:left; max-width:560px; margin:0 auto; }
 #tale-text p{ margin:.55rem 0; line-height:1.55; }
 @media (max-width:700px){ .tale{ padding:0 14px; } }
+
+/* Заголовок группы сказок на странице сказок */
+.sec-content h2.tale-group, .right-content h2.tale-group{ margin-top:3.2rem; padding-top:1.4rem; border-top:2px solid #c8b48f; border-bottom:none; font-size:1.8rem; color:#a64c34; }
