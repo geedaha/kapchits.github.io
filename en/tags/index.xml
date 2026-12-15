@@ -10,9 +10,65 @@
 		
 		
 		
-			<lastBuildDate>Tue, 01 Jan 2019 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Fri, 01 Jan 2021 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://www.kapchits.online/en/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Classification</title>
+				<link>https://www.kapchits.online/en/tags/classification/</link>
+				<pubDate>Fri, 01 Jan 2021 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/classification/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Paremiology</title>
+				<link>https://www.kapchits.online/en/tags/paremiology/</link>
+				<pubDate>Fri, 01 Jan 2021 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/paremiology/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Permyakov</title>
+				<link>https://www.kapchits.online/en/tags/permyakov/</link>
+				<pubDate>Fri, 01 Jan 2021 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/permyakov/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Somali-Proverbs</title>
+				<link>https://www.kapchits.online/en/tags/somali-proverbs/</link>
+				<pubDate>Fri, 01 Jan 2021 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/somali-proverbs/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>History-of-Somali-Studies</title>
+				<link>https://www.kapchits.online/en/tags/history-of-somali-studies/</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/history-of-somali-studies/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Somali-Language</title>
+				<link>https://www.kapchits.online/en/tags/somali-language/</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/somali-language/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Syntax</title>
+				<link>https://www.kapchits.online/en/tags/syntax/</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/syntax/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Zholkovsky</title>
+				<link>https://www.kapchits.online/en/tags/zholkovsky/</link>
+				<pubDate>Wed, 01 Jan 2020 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/zholkovsky/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>Afgooye</title>
 				<link>https://www.kapchits.online/en/tags/afgooye/</link>
@@ -25,6 +81,13 @@
 				<link>https://www.kapchits.online/en/tags/asylum/</link>
 				<pubDate>Tue, 01 Jan 2019 00:00:00 +0000</pubDate>
 				<guid>https://www.kapchits.online/en/tags/asylum/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Calendar</title>
+				<link>https://www.kapchits.online/en/tags/calendar/</link>
+				<pubDate>Tue, 01 Jan 2019 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/calendar/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -56,6 +119,13 @@
 				<description></description>
 			</item>
 			<item>
+				<title>Lexicon</title>
+				<link>https://www.kapchits.online/en/tags/lexicon/</link>
+				<pubDate>Tue, 01 Jan 2019 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/lexicon/</guid>
+				<description></description>
+			</item>
+			<item>
 				<title>Sociolinguistics</title>
 				<link>https://www.kapchits.online/en/tags/sociolinguistics/</link>
 				<pubDate>Tue, 01 Jan 2019 00:00:00 +0000</pubDate>
@@ -67,6 +137,13 @@
 				<link>https://www.kapchits.online/en/tags/somali-dialects/</link>
 				<pubDate>Tue, 01 Jan 2019 00:00:00 +0000</pubDate>
 				<guid>https://www.kapchits.online/en/tags/somali-dialects/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Time</title>
+				<link>https://www.kapchits.online/en/tags/time/</link>
+				<pubDate>Tue, 01 Jan 2019 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/time/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -105,31 +182,66 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Paremiology</title>
-				<link>https://www.kapchits.online/en/tags/paremiology/</link>
-				<pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/paremiology/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Permyakov</title>
-				<link>https://www.kapchits.online/en/tags/permyakov/</link>
-				<pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/permyakov/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Somali-Proverbs</title>
-				<link>https://www.kapchits.online/en/tags/somali-proverbs/</link>
-				<pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/somali-proverbs/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Tiroley</title>
 				<link>https://www.kapchits.online/en/tags/tiroley/</link>
 				<pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate>
 				<guid>https://www.kapchits.online/en/tags/tiroley/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Dictionaries</title>
+				<link>https://www.kapchits.online/en/tags/dictionaries/</link>
+				<pubDate>Sun, 01 Jan 2017 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/dictionaries/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Folk-Narratives</title>
+				<link>https://www.kapchits.online/en/tags/folk-narratives/</link>
+				<pubDate>Sun, 01 Jan 2017 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/folk-narratives/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Lexicography</title>
+				<link>https://www.kapchits.online/en/tags/lexicography/</link>
+				<pubDate>Sun, 01 Jan 2017 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/lexicography/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Motifs</title>
+				<link>https://www.kapchits.online/en/tags/motifs/</link>
+				<pubDate>Sun, 01 Jan 2017 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/motifs/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Nouns</title>
+				<link>https://www.kapchits.online/en/tags/nouns/</link>
+				<pubDate>Sun, 01 Jan 2017 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/nouns/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Somali-Folktales</title>
+				<link>https://www.kapchits.online/en/tags/somali-folktales/</link>
+				<pubDate>Sun, 01 Jan 2017 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/somali-folktales/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Tale-Types</title>
+				<link>https://www.kapchits.online/en/tags/tale-types/</link>
+				<pubDate>Sun, 01 Jan 2017 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/tale-types/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Trickster</title>
+				<link>https://www.kapchits.online/en/tags/trickster/</link>
+				<pubDate>Sun, 01 Jan 2017 00:00:00 +0000</pubDate>
+				<guid>https://www.kapchits.online/en/tags/trickster/</guid>
 				<description></description>
 			</item>
 			<item>
@@ -364,13 +476,6 @@
 				<description></description>
 			</item>
 			<item>
-				<title>Zholkovsky</title>
-				<link>https://www.kapchits.online/en/tags/zholkovsky/</link>
-				<pubDate>Sun, 12 Apr 2009 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/zholkovsky/</guid>
-				<description></description>
-			</item>
-			<item>
 				<title>Eyl</title>
 				<link>https://www.kapchits.online/en/tags/eyl/</link>
 				<pubDate>Thu, 01 Jan 2009 00:00:00 +0000</pubDate>
@@ -396,13 +501,6 @@
 				<link>https://www.kapchits.online/en/tags/porkhomovsky/</link>
 				<pubDate>Tue, 01 Jan 2008 00:00:00 +0000</pubDate>
 				<guid>https://www.kapchits.online/en/tags/porkhomovsky/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Somali-Language</title>
-				<link>https://www.kapchits.online/en/tags/somali-language/</link>
-				<pubDate>Tue, 01 Jan 2008 00:00:00 +0000</pubDate>
-				<guid>https://www.kapchits.online/en/tags/somali-language/</guid>
 				<description></description>
 			</item>
 			<item>
