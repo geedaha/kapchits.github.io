@@ -934,3 +934,9 @@ html.lb-lock, html.lb-lock body{ overflow:hidden; }
   .book-card .bc-cover{ height:170px; }
   .book-card .bc-cover img{ max-height:170px; }
 }
+
+/* Сказка на главной на месте пословицы */
+.tale{ max-width:640px; text-align:center; }
+#tale-text{ text-align:left; max-width:560px; margin:0 auto; }
+#tale-text p{ margin:.55rem 0; line-height:1.55; }
+@media (max-width:700px){ .tale{ padding:0 14px; } }
