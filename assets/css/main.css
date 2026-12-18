@@ -425,6 +425,28 @@ footer a{color:#222;text-decoration:underline;margin:0 5px;}
 .right-content .footnotes ol{ padding-left:1.2rem; max-width:none; }
 .sec-content sup a,
 .right-content sup a{ border-bottom:none; font-weight:600; padding:0 .1em; }
+/* 18.12.2026: нажатая сноска выделяется как маркером — охристая полоса по строкам,
+   прокрашивается слева направо. Вернулись по ↩ — так же выделяется номер сноски в тексте. */
+.footnotes li[id^="fn"], sup[id^="fnref"]{ scroll-margin-top:5rem; }
+.sec-content .footnotes li:target > p,
+.right-content .footnotes li:target > p{ display:inline; }
+.sec-content .footnotes li:target > p + p::before,
+.right-content .footnotes li:target > p + p::before{ content:""; display:block; margin-top:.6em; }
+.footnotes li:target > p,
+sup[id^="fnref"]:target > a{
+  color:#2d2a26;
+  background-image:linear-gradient(100deg, rgba(226,183,92,.15) 0%, rgba(226,183,92,.55) 2%, rgba(226,183,92,.42) 97%, rgba(226,183,92,.12) 100%);
+  background-repeat:no-repeat;
+  background-size:100% 78%;
+  background-position:0 70%;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone;
+  padding:0 .2em; border-radius:.35em .15em .4em .2em;
+  animation:fn-marker .6s ease-out both;
+}
+@keyframes fn-marker{ from{ background-size:0 78%; } to{ background-size:100% 78%; } }
+@media (prefers-reduced-motion:reduce){
+  .footnotes li:target > p, sup[id^="fnref"]:target > a{ animation:none; }
+}
 
 /* ====================================================================
    RESPONSIVE LAYOUT
