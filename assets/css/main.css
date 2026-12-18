@@ -944,3 +944,9 @@ html.lb-lock, html.lb-lock body{ overflow:hidden; }
 
 /* Заголовок группы сказок на странице сказок */
 .sec-content h2.tale-group, .right-content h2.tale-group{ margin-top:3.2rem; padding-top:1.4rem; border-top:2px solid #c8b48f; border-bottom:none; font-size:1.8rem; color:#a64c34; }
+
+/* Встроенное видео YouTube (18.12.2026, интервью Жени на /ru/media/): 16:9 во всю ширину колонки */
+.video-embed{margin:1.2em 0 1.6em;}
+.video-frame{position:relative;width:100%;max-width:720px;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.video-embed figcaption{font-size:.9rem;color:#666;margin-top:.5em;}
