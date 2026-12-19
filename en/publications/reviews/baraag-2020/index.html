@@ -40,7 +40,7 @@
 	<meta name="twitter:description" content="Cabdirisaaq Baraag: Gorfayn Buug — full text">
 
 
-<link rel="stylesheet" href="/assets/css/main.css?v=2026-12-19-1">
+<link rel="stylesheet" href="/assets/css/main.css?v=2026-12-19-2">
 
 
 <link rel="stylesheet" href="/assets/css/corrections.css?v=2026-09-12">
@@ -57,14 +57,17 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2026-12-18-6">
 <link rel="manifest" href="/site.webmanifest">
 
-
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZG5PPPZ4W"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-7ZG5PPPZ4W');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.kcGA = function () {
+  if (window.kcGAon) return; window.kcGAon = 1;
+  var s = document.createElement("script"); s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=G-7ZG5PPPZ4W";
+  document.head.appendChild(s);
+  gtag("js", new Date()); gtag("config", "G-7ZG5PPPZ4W");
+};
+try { if (localStorage.getItem("kc-consent") === "yes") window.kcGA(); } catch (e) {}
 </script>
 
   </head>
@@ -372,7 +375,7 @@
   
   
 
-<a href="/en/legal/">Terms</a> | <a href="/en/contact/">Contact</a> | <a href="/en/sitemap/">Site map</a>
+<a href="/en/legal/">Terms</a> | <a href="/en/contact/">Contact</a> | <a href="/en/sitemap/">Site map</a> | <a href="#" class="consent-open">Cookies</a>
 
       </p>
       
@@ -389,7 +392,6 @@
        src="https://hits.sh/www.kapchits.online.svg?style=flat-square&amp;label=&amp;color=2d3748"
        alt="visitors"
        width="31" height="20"
-       loading="lazy"
        decoding="async"
        referrerpolicy="no-referrer"
        onload="this.closest('.visitor-counter').hidden = false"
@@ -460,6 +462,42 @@
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
     b.blur();
+  });
+})();
+</script>
+
+    <div class="consent" id="consent" role="region" aria-label="Cookies" hidden>
+  <p>This site uses Google Analytics cookies to count visits. <a href="/en/legal/#privacy">Details</a></p>
+  <p class="consent-btns"><button type="button" data-c="yes">Accept</button> <button type="button" data-c="no">Decline</button></p>
+</div>
+<script>
+(function () {
+  var b = document.getElementById("consent"), K = "kc-consent", v = null;
+  if (!b) return;
+  try { v = localStorage.getItem(K); } catch (e) {}
+  if (v !== "yes" && v !== "no") b.hidden = false;
+  b.addEventListener("click", function (e) {
+    var c = e.target.getAttribute && e.target.getAttribute("data-c");
+    if (!c) return;
+    var was = null;
+    try { was = localStorage.getItem(K); localStorage.setItem(K, c); } catch (e2) {}
+    b.hidden = true;
+    if (c === "yes") { if (window.kcGA) window.kcGA(); return; }
+    if (was === "yes" || window.kcGAon) {
+      document.cookie.split(";").forEach(function (x) {
+        var n = x.split("=")[0].trim();
+        if (n.indexOf("_ga") !== 0) return;
+        ["", "; domain=" + location.hostname, "; domain=." + location.hostname.replace(/^www\./, "")].forEach(function (d) {
+          document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+        });
+      });
+      location.reload();
+    }
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".consent-open");
+    if (!a) return;
+    e.preventDefault(); b.hidden = false;
   });
 })();
 </script>
