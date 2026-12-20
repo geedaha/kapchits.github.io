@@ -177,7 +177,11 @@
   });
 
   /* --- подсветка состояния правок ------------------------------------ */
-  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"); }
+  /* Пробел между словами — необязательный (\s*): выделение через несколько блоков
+     (карточки рецензий, пункты списка) браузер склеивает через перевод строки, а на
+     странице между блоками может не быть ни пробела. С \s+ такие правки не подсвечивались
+     (письмо Геры 20.12.2026). */
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s*"); }
 
   /* Все текстовые узлы контента — в одну строку с картой смещений, чтобы
      фрагмент находился, даже когда он разорван тегами (<strong>2001</strong>,
@@ -189,7 +193,7 @@
         if (!n.nodeValue) return NodeFilter.FILTER_REJECT;
         var p = n.parentNode;
         if (p && p.closest && p.closest(
-          "mark.pravka-pending,mark.pravka-applied,.pravka-badge,.pravka-dialog,.pravka-btn,script,style"))
+          ".pravka-badge,.pravka-dialog,.pravka-btn,script,style"))
           return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
